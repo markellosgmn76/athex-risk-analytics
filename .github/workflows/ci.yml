@@ -1,0 +1,35 @@
+name: Foundation checks
+
+on:
+  push:
+    branches: [main, feature/project-foundation]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy pandas pytest
+      - run: python -m pytest -v
+
+  cpp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror cpp/test_stress.cpp -o /tmp/athex-stress-test
+      - run: /tmp/athex-stress-test
+
+  ocaml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ocaml-nox
+      - working-directory: ocaml
+        run: ocamlc -o returns_test financial_math.ml test_financial_math.ml && ./returns_test
