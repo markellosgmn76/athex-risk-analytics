@@ -1,0 +1,18 @@
+[
+  {"id":"nbg","name":"National Bank of Greece","sector":"Banking","kind":"equity","provider_symbol":"ETE.AT","mapping_status":"provider_page_confirmed"},
+  {"id":"eurobank","name":"Eurobank","sector":"Banking","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"alpha","name":"Alpha Bank","sector":"Banking","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"piraeus","name":"Piraeus","sector":"Banking","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"ppc","name":"Public Power Corporation","sector":"Utilities","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"motor_oil","name":"Motor Oil","sector":"Energy","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"helleniq","name":"HELLENiQ ENERGY","sector":"Energy","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"metlen","name":"METLEN","sector":"Energy & Metals","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"ote","name":"OTE","sector":"Telecommunications","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"jumbo","name":"Jumbo","sector":"Retail","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"opap","name":"OPAP","sector":"Gaming","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"gek_terna","name":"GEK TERNA","sector":"Infrastructure","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"aia","name":"Athens International Airport","sector":"Transportation","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"aegean","name":"Aegean Airlines","sector":"Aviation","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"eydap","name":"EYDAP","sector":"Utilities","kind":"equity","provider_symbol":null,"mapping_status":"pending"},
+  {"id":"athex_general","name":"ATHEX General Index","sector":"Benchmark","kind":"index","provider_symbol":null,"mapping_status":"pending"}
+]
