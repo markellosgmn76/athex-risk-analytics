@@ -16,7 +16,11 @@ Status: exploratory research prototype, not production-validated. Actual provide
 - [ ] Add robust residual diagnostics, Student-t GARCH, efficient frontier and independent benchmark comparison.
 - [x] Build original responsive static risk terminal and full HTML methodology guide.
 - [ ] Implement API/backend, database migrations/PostgreSQL and dynamic research runs.
-- [ ] Build research notebooks and Power BI reports/DAX measures.
+- [x] Generate tested aggregate reporting CSVs, Power Query M, DAX measures, model/visual specification and theme.
+- [ ] Import and evaluate the DAX/Power Query in Power BI Desktop, create/save the PBIX and capture validated report screenshots.
+- [x] Add SAP HANA target schema, read-only analytics and opt-in Python loader; verify package dry-run and SQL compatibility on SQLite.
+- [ ] Optional: run the loader in an authorized SAP HANA sandbox and connect Power BI; native HANA execution is not yet verified.
+- [ ] Build research notebooks and walk through code/math step by step.
 - [ ] Package application, broaden automated validation and document final limitations.
 
 Market risk is the primary scope. Credit default modelling is outside this repository.
