@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ATHEX research risk terminal, aggregate-only experimental results">
+  <title>ATHEX / Risk Research</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="terminal.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">A</span><span>ATHEX <b>RISK</b><small>RESEARCH WORKSPACE</small></span></a>
+    <nav aria-label="Primary">
+      <a class="active" href="index.html" aria-current="page">Risk terminal</a>
+      <a href="methodology.html">Methodology &amp; guide</a>
+      <a href="../reports/data_quality_findings_2026-12-27.md">Data audit</a>
+    </nav>
+    <span class="status"><i></i> RESEARCH ONLY</span>
+  </header>
+  <main class="terminal">
+    <section class="headline">
+      <div>
+        <p class="eyebrow">MARKET RISK / ATHENS EQUITIES</p>
+        <h1>Portfolio risk monitor</h1>
+        <p id="subtitle" class="muted">Loading published aggregate research results…</p>
+      </div>
+      <div class="controls">
+        <label for="confidence">Confidence level</label>
+        <select id="confidence" disabled><option value="0.95">95%</option><option value="0.99" selected>99%</option></select>
+        <label for="capital">Display nominal (EUR)</label>
+        <input id="capital" type="number" min="1" max="1000000000" step="1000" value="100000" disabled>
+      </div>
+    </section>
+    <p id="error" class="notice" role="status">Results require a local HTTP server. See <a href="methodology.html#run">run instructions</a>.</p>
+    <div id="results" hidden>
+      <div class="notice"><strong>Exploratory results.</strong> Actual provider snapshots; full trading calendar and corporate adjustments not independently verified. Not a pricing or investment service. Nominal changes rescale linear estimates only.</div>
+      <section class="metrics" aria-label="Key metrics">
+        <article class="metric"><span>Historical VaR</span><strong id="metric-var">—</strong><small>Next retained observation</small></article>
+        <article class="metric"><span>Historical ES</span><strong id="metric-es">—</strong><small>Average extreme-tail loss</small></article>
+        <article class="metric"><span>Test observations</span><strong id="metric-test">—</strong><small id="metric-test-date">Chronological holdout</small></article>
+        <article class="metric"><span>Research universe</span><strong id="metric-universe">—</strong><small id="metric-panel">Eligible return observations</small></article>
+      </section>
+      <div class="workspace-grid">
+        <section class="panel">
+          <div class="panel-head"><h2>Risk method comparison</h2><span class="tag" id="confidence-label"></span></div>
+          <div class="legend"><span><i class="swatch var"></i> VaR</span><span><i class="swatch es"></i> Expected Shortfall</span><span>EUR loss</span></div>
+          <div id="bars" class="bars" aria-label="VaR and expected shortfall bar chart"></div>
+          <p class="footnote">Monte Carlo approximates the same normal law as the parametric estimator. It is not independent model confirmation.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Universe &amp; quality</h2><span class="tag warn">PROVISIONAL</span></div>
+          <div class="quality-grid" id="quality"></div>
+          <div class="universe-list" id="universe"></div>
+          <p class="footnote">Current selected universe, not historical index membership. Rejected and short series are documented in the <a href="../reports/coverage_2026-12-27.md">coverage report</a>.</p>
+        </section>
+        <section class="panel full">
+          <div class="panel-head"><h2>Backtesting / rolling forecasts</h2><span class="tag">OUT OF SAMPLE</span></div>
+          <div class="table-wrap">
+            <table><thead><tr><th>Model</th><th>Exceptions</th><th>Expected</th><th>Rate</th><th>Kupiec p</th><th>IND p</th><th>CC p</th><th>Coverage + independence</th></tr></thead><tbody id="backtest"></tbody></table>
+          </div>
+          <p class="footnote">p &lt; 0.05 flags rejection at the chosen nominal test level; failure to reject is not proof of calibration. Standard tests use retained observation ordering; gap-aware IND is in the JSON report. Monte Carlo has no separate rolling backtest.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Stress scenarios</h2><span class="tag">HYPOTHETICAL</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Python P&amp;L</th><th>C++ P&amp;L</th></tr></thead><tbody id="stress"></tbody></table></div>
+          <p class="footnote">Fixed-position revaluation; no probability assigned. Negative means loss.</p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Portfolio comparison</h2><span class="tag">HOLDOUT</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Allocation</th><th>Annualized mean</th><th>Volatility</th></tr></thead><tbody id="portfolios"></tbody></table></div>
+          <h3>Minimum variance weights</h3><div id="weights" class="weight-list"></div>
+          <p class="footnote">Train-only covariance optimization; 252-observation convention, no costs. Historical research, not a recommended allocation.</p>
+        </section>
+        <section class="panel full">
+          <div class="panel-head"><h2>Implementation status</h2><a href="methodology.html">Read the calculation guide →</a></div>
+          <div id="engines" class="engine-grid"></div>
+          <details><summary>View model assumptions</summary><ul id="assumptions"></ul></details>
+        </section>
+      </div>
+    </div>
+    <footer><span>ATHEX Risk Analytics · Portfolio research prototype</span><a href="../reports/research_comparison_2026-12-27.json">Aggregate result JSON</a><a href="../README.md">Repository README</a></footer>
+  </main>
+</body>
+</html>
