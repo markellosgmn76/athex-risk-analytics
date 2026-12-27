@@ -2,7 +2,7 @@
 
 Multi-language quantitative market risk modelling and portfolio analysis for the Athens Stock Exchange (ATHEX).
 
-**Development status:** foundation / research prototype. No verified live dataset, calibrated risk model, database, or dashboard is included yet. Numerical test fixtures are synthetic and are not market observations.
+**Development status:** foundation / research prototype. An actual historical acquisition and official monthly reference audit are documented; no model-ready dataset, calibrated risk model, database or dashboard is included yet. Numerical test fixtures are synthetic and are not market observations.
 
 ## Scope
 
@@ -10,7 +10,7 @@ Build an auditable research workflow for 15 candidate equities and one market be
 
 | Layer | Technology | Status |
 | --- | --- | --- |
-| Data collection and validation | Python / pandas / yfinance | Initial implementation; live retrieval pending |
+| Data collection and validation | Python / pandas / yfinance | Live acquisition attempted for all 16 instruments; metadata reports available |
 | Financial mathematics | OCaml | Simple/log returns and position P&L implemented; native checks passed in CI |
 | Numerical scenario computation | C++20 | Initial deterministic batch scenario P&L implemented; native checks passed |
 | Research reference | Python / NumPy | Initial simple returns |
@@ -36,7 +36,11 @@ py -3.12 -m venv .venv
 
 See [Milestone 01](docs/MILESTONE_01.md) for formulas, architecture, expected contract, limitations and a learner exercise.
 
-### Retrieve the first candidate instrument locally
+## Historical data acquisition (Milestone 02)
+
+See [data sources and reproducible acquisition instructions](docs/DATA_SOURCES.md) and [actual coverage](reports/coverage_2026-12-27.md). See the [data quality findings](reports/data_quality_findings_2026-12-27.md) for missing observations, corporate events and 2015 closure rows. All raw observations stay local.
+
+### Retrieve one instrument locally
 
 Review the [provider documentation](https://ranaroussi.github.io/yfinance/index.html) and applicable provider terms before using Yahoo Finance data. The [ETE.AT provider history page](https://finance.yahoo.com/quote/ETE.AT/history/) was identified as National Bank of Greece in EUR. This does not verify its entire historic series or authorize publication.
 
