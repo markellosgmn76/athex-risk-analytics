@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,16 +20,16 @@ jobs:
       - run: python -m pytest -v
 
   cpp:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - run: g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror cpp/test_stress.cpp -o /tmp/athex-stress-test
       - run: /tmp/athex-stress-test
 
   ocaml:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ocaml-nox
+      - run: sudo apt-get update && sudo apt-get install -y ocaml
       - working-directory: ocaml
         run: ocamlc -o returns_test financial_math.ml test_financial_math.ml && ./returns_test
