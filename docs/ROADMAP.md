@@ -1,20 +1,22 @@
 # Development roadmap
 
-Status: foundation branch under development. The candidate universe is not a verified historical constituent list. Actual local acquisition and metadata reports exist; no model-ready market dataset or calibrated risk results are included.
+Status: exploratory research prototype, not production-validated. Actual provider snapshots are the input to an aggregate-only research experiment; the raw files are local.
 
 - [x] Establish candidate universe: 15 equities and one benchmark.
-- [x] Identify the first provider mapping and implement daily snapshot validation and provenance.
-- [x] Attempt live provider acquisition for all 16 targets and audit official monthly reference files; publish metadata-only reports.
-- [ ] Verify listing identities, corporate actions, full calendar coverage, independent prices and usage rights; resolve rejected series.
-- [ ] Implement PostgreSQL ingestion and reproducible ETL.
-- [x] Implement initial OCaml return and position P&L functions; native compiler and checks passed in CI.
-- [x] Write initial C++ deterministic scenario kernel and native checks.
-- [ ] Implement OCaml descriptive statistics, volatility, historical VaR, Expected Shortfall and backtests.
-- [ ] Implement C++ parametric VaR, correlated Monte Carlo, scenario batches and profile performance.
-- [ ] Implement Python GARCH and long-only Markowitz reference optimization.
-- [ ] Implement independent cross-language comparisons and rolling out-of-sample forecast validation.
-- [ ] Integrate native engines (OCaml CLI and C++ bindings), backend and a simple web UI.
+- [x] Identify provider mappings, validate snapshots and record SHA-256 provenance.
+- [x] Attempt live acquisition for all 16 targets and audit Bank of Greece monthly reference; publish metadata-only reports.
+- [x] Create conservative research panel of nine equities from 2016, without imputing rejected rows; store locally in SQLite.
+- [ ] Verify listing identities, corporate actions, full exchange calendar and independent daily prices; resolve rejected series and benchmark.
+- [x] Implement OCaml simple/log returns, fixed-quantity P&L, and empirical historical VaR/ES CLI.
+- [x] Implement C++20 deterministic stress and univariate normal Monte Carlo CLI.
+- [x] Implement Python reference historical/parametric VaR and ES, Gaussian GARCH, Kupiec and Christoffersen, global minimum variance.
+- [x] Run aggregate exploratory risk comparison on actual-data-derived returns, with chronological holdout and C++ stress parity.
+- [ ] Run OCaml actual-data parity locally and record output; validate native functions in synthetic CI.
+- [ ] Extend C++ to correlated multi-asset Monte Carlo and benchmark native performance.
+- [ ] Add robust residual diagnostics, Student-t GARCH, efficient frontier and independent benchmark comparison.
+- [x] Build original responsive static risk terminal and full HTML methodology guide.
+- [ ] Implement API/backend, database migrations/PostgreSQL and dynamic research runs.
 - [ ] Build research notebooks and Power BI reports/DAX measures.
-- [x] Verify initial foundation CI across Python, C++ and OCaml.\n- [ ] Expand automated checks, document final model limitations and package the application.
+- [ ] Package application, broaden automated validation and document final limitations.
 
 Market risk is the primary scope. Credit default modelling is outside this repository.
