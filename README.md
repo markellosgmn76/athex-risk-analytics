@@ -17,7 +17,9 @@ Build an auditable research workflow for 15 candidate equities and one market be
 | Storage and ETL | SQLite, SQL, Python | Local audited snapshot and research-return store; PostgreSQL planned |
 | VaR, ES, GARCH, Monte Carlo, backtesting, optimization | OCaml, C++, Python | Experimental historical/normal VaR and ES, Gaussian GARCH, univariate C++ Monte Carlo, UC/IND/CC, stress and minimum variance |
 | Application | HTML/CSS/JavaScript | Static aggregate terminal and methodology guide; API planned |
-| Reporting | Power BI, DAX, Jupyter | Planned |
+| Reporting | Power BI, Power Query (M), DAX | Tested aggregate CSV export, report-build instructions and measures; Desktop/PBIX validation pending |
+| Enterprise integration | SAP HANA SQL / optional Python hdbcli | Schema, analytics and loader dry-run; live HANA connection pending |
+| Research notebooks | Jupyter | Planned |
 
 OCaml owns pure financial/statistical functions. C++ will handle workload-intensive numerical loops when profiling establishes a benefit. Python handles data engineering, econometrics, integration and reference computations. Native executables are called via stdin/stdout; no Python extension bindings or measured acceleration claim. OCaml historical VaR/ES is implemented; actual-data parity is pending in the initial report.
 
@@ -93,3 +95,9 @@ ATHEX_CPP_CLI="$PWD/_build/risk_cli" ATHEX_OCAML_CLI="$PWD/_build/ocaml_risk" py
 ```
 
 The local SQLite database is written to `data/research.sqlite`. Read the HTML methodology guide for equations, implementation walkthrough and limitations. The current report executes native C++ Monte Carlo and stress; OCaml actual-data parity is not yet executed in that report. Model comparisons include rejected statistical tests; no production calibration claim.
+
+## Reporting and enterprise integration
+
+- [Power BI reporting pack](powerbi/README.md): six normalized aggregate CSV tables, reproducible hashes, model relationships, Power Query M, DAX measures, theme and five-page dashboard specification. Direct Desktop validation and PBIX creation remain pending.
+- [SAP HANA adapter](sap/README.md): optional authorized sandbox only; column-store schema, read-only analytics and checksum-validating dry-run/opt-in upload. No live HANA execution or SAP FI/CO deployment has been completed.
+- The reporting exporter verifies source hashes, preserves missing values as NULL/BLANK and prevents ambiguous summing of alternative risk models. Tests reconcile aggregate results and exercise SQL on SQLite (not SAP HANA). All published data is aggregate-only.
