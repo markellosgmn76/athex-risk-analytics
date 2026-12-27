@@ -98,9 +98,13 @@ def collect(asset: dict, start: date, end: date, output_root: Path) -> Path:
     metadata = ticker.history_metadata
     if (metadata.get("symbol") != asset["provider_symbol"]
             or metadata.get("currency") != "EUR"
-            or metadata.get("exchangeTimezoneName") != "Europe/Athens"):
+            or metadata.get("exchangeTimezoneName") != "Europe/Athens"
+            or metadata.get("exchangeName") != "ATH"
+            or metadata.get("instrumentType") != {"equity": "EQUITY", "index": "INDEX"}[asset["kind"]]):
         raise ValueError("Provider identity, currency or exchange timezone mismatch.")
     clean = validate_history(history, start, end)
+    if asset.get("listing_not_before") and clean.index[0] < date.fromisoformat(asset["listing_not_before"]):
+        raise ValueError("Provider returned observations before the documented initial listing.")
 
     raw_bytes = history.to_csv(index=True).encode("utf-8")
     clean_bytes = clean.to_csv(index=True).encode("utf-8")
@@ -123,6 +127,8 @@ def collect(asset: dict, start: date, end: date, output_root: Path) -> Path:
         "observations": len(clean),
         "currency": metadata["currency"],
         "provider_exchange": metadata.get("exchangeName"),
+        "instrument_type": metadata.get("instrumentType"),
+        "known_boundary": asset.get("known_boundary"),
         "exchange_timezone": metadata["exchangeTimezoneName"],
         "price_basis": "Provider OHLC and separately supplied adjusted close",
         "review_status": "schema_validated; calendar and corporate actions not independently verified",
