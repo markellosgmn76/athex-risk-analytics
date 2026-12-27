@@ -1,0 +1,43 @@
+{
+  "generated_at_utc": "2026-12-27T18:32:17.220117+00:00",
+  "workbooks": {
+    "historical": {
+      "dataset": "historical",
+      "source_url": "https://www.bankofgreece.gr/RelatedDocuments/Athens_stock_market_indices.xlsx",
+      "filename": "Athens_stock_market_indices.xlsx",
+      "sha256": "369ff3d3811349b143313895b914ec9329ff37ae6d4ed6dd767e851c1264b21f",
+      "bytes": 47113,
+      "sheet": "Stock Market Indices",
+      "series": "General Index (31.12.1980=100)",
+      "frequency": "monthly",
+      "first_month": "2001-01",
+      "last_month": "2023-12",
+      "numeric_months": 275,
+      "missing_or_nonpositive_months": 1,
+      "missing_month_labels": [
+        "2015-07"
+      ]
+    },
+    "recent": {
+      "dataset": "recent",
+      "source_url": "https://www.bankofgreece.gr/RelatedDocuments/Athens_stock_market_indices_2024.xlsx",
+      "filename": "Athens_stock_market_indices_2024.xlsx",
+      "sha256": "7190ef0a7bdb2e50e0d4501b0423a3d7407ca0b16239cb540d7e56b4cc261254",
+      "bytes": 32282,
+      "sheet": "Stock Market Indices",
+      "series": "Athens Composite Share Price Index (31.12.1980=100)",
+      "frequency": "monthly",
+      "first_month": "2022-01",
+      "last_month": "2026-11",
+      "numeric_months": 59,
+      "missing_or_nonpositive_months": 0,
+      "missing_month_labels": []
+    }
+  },
+  "comparison": {
+    "overlap_months": 24,
+    "matching_within_0_01_index_points": 24,
+    "disagreements": 0
+  },
+  "limitations": "Monthly index closes; not a daily market benchmark, not a calendar validation, no constituent-level prices."
+}
