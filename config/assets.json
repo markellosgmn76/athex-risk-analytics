@@ -1,0 +1,197 @@
+[
+  {
+    "id": "nbg",
+    "name": "National Bank of Greece",
+    "sector": "Banking",
+    "kind": "equity",
+    "provider_symbol": "ETE.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/ETE.AT/history/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "eurobank",
+    "name": "Eurobank",
+    "sector": "Banking",
+    "kind": "equity",
+    "provider_symbol": "EUROB.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://ca.finance.yahoo.com/quote/EUROB.AT/history/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2025-12-15",
+      "type": "listing_after_absorption",
+      "evidence_url": "https://athens.euronext.com/en/more-options/announcements/listing-approval-and-start-trading-eurobank-sa",
+      "isin_at_event": "GRS829003003"
+    }
+  },
+  {
+    "id": "alpha",
+    "name": "Alpha Bank",
+    "sector": "Banking",
+    "kind": "equity",
+    "provider_symbol": "ALPHA.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://uk.finance.yahoo.com/quote/ALPHA.AT/history/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2025-06-30",
+      "type": "listing_after_absorption",
+      "evidence_url": "https://athens.euronext.com/en/more-options/announcements/listing-approval-and-start-trading-alpha-bank-sa",
+      "isin_at_event": "GRS830003000"
+    }
+  },
+  {
+    "id": "piraeus",
+    "name": "Piraeus",
+    "sector": "Banking",
+    "kind": "equity",
+    "provider_symbol": "TPEIR.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/TPEIR.AT/history/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2025-12-22",
+      "type": "listing_after_absorption",
+      "evidence_url": "https://athens.euronext.com/en/more-options/announcements/listing-approval-and-start-trading-piraeus-bank-sa",
+      "isin_at_event": "GRS831003009"
+    }
+  },
+  {
+    "id": "ppc",
+    "name": "Public Power Corporation",
+    "sector": "Utilities",
+    "kind": "equity",
+    "provider_symbol": "PPC.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/PPC.AT/history/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "motor_oil",
+    "name": "Motor Oil",
+    "sector": "Energy",
+    "kind": "equity",
+    "provider_symbol": "MOH.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/MOH.AT/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "helleniq",
+    "name": "HELLENiQ ENERGY",
+    "sector": "Energy",
+    "kind": "equity",
+    "provider_symbol": "ELPE.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/ELPE.AT/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "metlen",
+    "name": "METLEN Energy & Metals PLC",
+    "sector": "Energy & Metals",
+    "kind": "equity",
+    "provider_symbol": "MTLN.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/MTLN.AT/history/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2025-08-04",
+      "type": "new_issuer_listing",
+      "evidence_url": "https://athens.euronext.com/en/more-options/announcements/listing-shares-metlen-energy-metals-plc",
+      "isin_at_event": "GB00BTQGS779"
+    }
+  },
+  {
+    "id": "ote",
+    "name": "OTE",
+    "sector": "Telecommunications",
+    "kind": "equity",
+    "provider_symbol": "HTO.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/HTO.AT/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "jumbo",
+    "name": "Jumbo",
+    "sector": "Retail",
+    "kind": "equity",
+    "provider_symbol": "BELA.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/BELA.AT/history/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "opap",
+    "name": "Allwyn AG (formerly OPAP)",
+    "sector": "Gaming",
+    "kind": "equity",
+    "provider_symbol": "ALWN.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://uk.finance.yahoo.com/quote/ALWN.AT/history/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2026-03-17",
+      "type": "name_and_oasis_code_change",
+      "evidence_url": "https://athens.euronext.com/en/more-options/announcements/opap-holding-sa-change-name-distinctive-title-oasis-code"
+    }
+  },
+  {
+    "id": "gek_terna",
+    "name": "GEK TERNA",
+    "sector": "Infrastructure",
+    "kind": "equity",
+    "provider_symbol": "GEKTERNA.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://ca.finance.yahoo.com/quote/GEKTERNA.AT/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "aia",
+    "name": "Athens International Airport",
+    "sector": "Transportation",
+    "kind": "equity",
+    "provider_symbol": "AIA.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/AIA.AT/",
+    "provider_page_checked_on": "2026-12-27",
+    "known_boundary": {
+      "date": "2024-02-07",
+      "type": "initial_public_offering",
+      "evidence_url": "https://www.aia.gr/en/corporate/news-announcements/2024/athens-international-airport-announces-admission-to-trading-on-the-athex"
+    },
+    "listing_not_before": "2024-02-07"
+  },
+  {
+    "id": "aegean",
+    "name": "Aegean Airlines",
+    "sector": "Aviation",
+    "kind": "equity",
+    "provider_symbol": "AEGN.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/AEGN.AT/history/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "eydap",
+    "name": "EYDAP",
+    "sector": "Utilities",
+    "kind": "equity",
+    "provider_symbol": "EYDAP.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/EYDAP.AT/history/",
+    "provider_page_checked_on": "2026-12-27"
+  },
+  {
+    "id": "athex_general",
+    "name": "ATHEX General Index",
+    "sector": "Benchmark",
+    "kind": "index",
+    "provider_symbol": "GD.AT",
+    "mapping_status": "provider_page_confirmed",
+    "provider_evidence_url": "https://finance.yahoo.com/quote/GD.AT/history/?frequency=1mo",
+    "provider_page_checked_on": "2026-12-27"
+  }
+]

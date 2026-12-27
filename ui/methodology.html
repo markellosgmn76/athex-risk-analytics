@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATHEX / Methodology &amp; Implementation</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brandmark" aria-hidden="true">A</span><span>ATHEX <b>RISK</b><small>RESEARCH WORKSPACE</small></span></a>
+<nav aria-label="Primary"><a href="index.html">Risk terminal</a><a class="active" aria-current="page" href="methodology.html">Methodology &amp; guide</a><a href="../reports/data_quality_findings_2026-12-27.md">Data audit</a></nav><span class="status"><i></i> RESEARCH ONLY</span></header>
+<main class="guide">
+<p class="eyebrow">TECHNICAL HANDBOOK</p>
+<h1>From market data to quantitative risk estimates</h1>
+<p>ATHEX Risk Analytics is an educational engineering project for studying equity market risk and demonstrating quantitative reasoning, reproducible data handling and multi-language software. It does not provide production market data, investment recommendations, regulatory capital or credit default estimates.</p>
+<div class="contents"><a href="#architecture">Architecture</a><a href="#data">Data and limitations</a><a href="#returns">Returns</a><a href="#var">VaR and ES</a><a href="#simulation">Monte Carlo</a><a href="#garch">GARCH</a><a href="#backtesting">Backtesting</a><a href="#stress">Stress testing</a><a href="#optimization">Markowitz</a><a href="#code">Code walkthrough</a><a href="#run">Run locally</a><a href="#interpret">Interpret results</a></div>
+<section id="architecture"><h2>1. System architecture</h2>
+<div class="pipeline" aria-label="Data flow in reading order">
+<div><b>1 · Extract</b><span>Python: Yahoo Finance daily equity snapshots; Bank of Greece monthly reference workbooks.</span></div>
+<div><b>2 · Verify</b><span>Hash manifest, identity, finite OHLC, dates, currency and closure flags.</span></div>
+<div><b>3 · Transform</b><span>Conservative positive-volume aligned return pairs, no interpolation.</span></div>
+<div><b>4 · Load</b><span>Local SQLite tables: instruments, observations, research_returns.</span></div>
+<div><b>5 · Calculate</b><span>Python reference, GARCH, Markowitz; C++ scenarios and Monte Carlo; OCaml historical risk implementation.</span></div>
+<div><b>6 · Report</b><span>Aggregate JSON and Markdown → static HTML terminal, no provider rows published.</span></div>
+</div>
+<p>Each numbered stage consumes the preceding stage's outputs. The database is a local audit store, not yet a multi-user PostgreSQL service. The HTML terminal reads a versioned aggregate JSON report; inputs rescale displayed risk and switch confidence, not perform a new fit. Native CLI calls use stdin/stdout rather than unsafe shell interpolation. The app has an original terminal-style layout, not a copy of a proprietary platform.</p>
+</section>
+<section id="data"><h2>2. Data provenance and quality gates</h2>
+<p>The acquisition targeted 15 shares and the General Index. Fourteen equity snapshots passed the initial schema gate; 11 span at least a decade. Two rejected series (Piraeus and the General Index) remain quarantined. Alpha, METLEN PLC and AIA returned short coverage. Eurobank and Allwyn require further predecessor identity and corporate-action work. The research subset consists of nine long-span equities without a documented boundary in our current registry; absence of a known boundary is not proof of economic continuity.</p>
+<p>The Athens exchange closed on 29 June 2015 and reopened on 3 August 2015; the eleven long series each included 25 zero-volume rows in that interval. The experiment deliberately begins in 2016, rather than pretending those rows represented sessions. Within the selected period, any incomplete or zero-volume date invalidates both return pairs touching it. The code only uses consecutive provider-union dates at most seven calendar days apart; it cannot certify actual sessions. Extreme moves are counted, not silently clipped. Raw prices are not redistributed. The Bank of Greece monthly index reference is not daily validation.</p>
+<p>Sources and audit: <a href="https://athens.euronext.com/en/about/the-athexgroup/our-history">Exchange history</a>, <a href="https://www.bankofgreece.gr/en/statistics/financial-markets-and-interest-rates/share-price-indices-of-the-athens-exchange">Bank of Greece</a>, <a href="../docs/DATA_SOURCES.md">source registry</a>, <a href="../reports/data_quality_findings_2026-12-27.md">data findings</a>.</p>
+<p><strong>Remaining limitations:</strong> survivorship/selection bias, adjusted-price revisions and corporate-action uncertainty, omitted illiquid dates, possible nontrading dates or unknown suspensions, and lack of an independent daily price reconciliation. No raw-data redistribution rights or production-quality certification is claimed.</p>
+</section>
+<section id="returns"><h2>3. Financial mathematics: returns and exposure</h2>
+<div class="formula">r<sub>i,t</sub> = P<sub>i,t</sub> / P<sub>i,t−1</sub> − 1<br>log return = ln(P<sub>i,t</sub>) − ln(P<sub>i,t−1</sub>)<br>R<sub>p,t</sub> = Σ<sub>i</sub> w<sub>i</sub> r<sub>i,t</sub>, &nbsp; Σ w<sub>i</sub> = 1<br>L<sub>t</sub> = −R<sub>p,t</sub>, &nbsp; EUR loss = V × L<sub>t</sub></div>
+<p>P is the provider's adjusted close. Simple returns are dimensionless and combine linearly for a portfolio rebalanced to constant weights. Log returns add over time but cannot be weighted to recover a portfolio's exact simple return. V is a hypothetical EUR 100,000 nominal, w = 1/9 for each selected share. Positive loss means a negative portfolio return.</p>
+<p><strong>Illustration (not observed market data):</strong> €10 to €9.50 gives 9.50/10 − 1 = −0.05; a €100,000 single-position exposure would lose €5,000. Transaction costs and taxes are not modelled.</p>
+<div class="formula">μ = Σ R<sub>t</sub> / n<br>s² = Σ (R<sub>t</sub> − μ)² / (n−1)<br>σ = √s²<br>Annualized arithmetic mean = 252μ; volatility = √252 × σ</div>
+<p>252 is a convention, not a verified number of exchange sessions. The arithmetic mean is not a compounded annual growth rate. Serial dependence can invalidate the standard square-root approximation.</p>
+</section>
+<section id="var"><h2>4. Historical and parametric VaR / Expected Shortfall</h2>
+<p>Value at Risk is a loss quantile, not a maximum-loss guarantee. Expected Shortfall estimates average loss in the worst (1−c) fraction of the distribution. Confidence c = 0.95 or 0.99; the current window contains n = 250 retained observations.</p>
+<div class="formula">Sorted losses: ℓ<sub>(1)</sub> ≤ … ≤ ℓ<sub>(n)</sub><br>Historical VaR<sub>c</sub> = ℓ<sub>(ceil(cn))</sub><br>m = n(1−c), k = floor(m), f = m−k<br>Historical ES<sub>c</sub> = [Σ<sub>j=0…k−1</sub> ℓ<sub>(n−j)</sub> + f ℓ<sub>(n−k)</sub>] / m</div>
+<p>At 99% and n = 250, the tail has 2.5 effective observations: the largest two losses plus half the third, divided by 2.5. This avoids silently rounding the ES tail. If f = 0, the fractional term is omitted. Historical simulation assumes the empirical window is relevant for tomorrow; extreme estimates are sensitive to sample size and regime change.</p>
+<div class="formula">Assume R ∼ Normal(μ, σ²), z<sub>c</sub> = Φ⁻¹(c)<br>Normal VaR<sub>c</sub> = −μ + σ z<sub>c</sub><br>Normal ES<sub>c</sub> = −μ + σ φ(z<sub>c</sub>)/(1−c)</div>
+<p>Φ is the standard normal cumulative distribution function and φ its density. At 99%, z ≈ 2.32635. The normal method is fast, transparent and may underestimate heavy tails or skew. All methods use the same loss-sign convention and multiply by the same nominal exposure.</p>
+</section>
+<section id="simulation"><h2>5. C++ Monte Carlo</h2>
+<div class="formula">Z<sub>j</sub> ∼ N(0,1), R<sub>j</sub> = μ + σ Z<sub>j</sub><br>L<sub>j</sub> = −R<sub>j</sub>, j = 1,…,200,000</div>
+<p>Use C++ mt19937_64 with seed 42, generate normal draws, transform them using the recent portfolio mean and standard deviation, sort losses, then compute the same empirical VaR and fractional ES. Simulation output is explicitly simulated, not historical data. Because it uses the exact normal model, compare the simulated and analytic values to assess numerical agreement, not to choose the better empirical model. The same seed is reproducible with the same standard library implementation; different compilers/libraries can produce different normal draws. The model is univariate, not correlated multi-asset paths, and no performance speed-up has yet been benchmarked.</p>
+</section>
+<section id="garch"><h2>6. GARCH(1,1)</h2>
+<div class="formula">R<sub>t</sub> = μ + ε<sub>t</sub>, ε<sub>t</sub> = √h<sub>t</sub> Z<sub>t</sub><br>h<sub>t</sub> = ω + α ε<sub>t−1</sub>² + β h<sub>t−1</sub><br>Negative log-likelihood = ½ Σ [ln(2πh<sub>t</sub>) + ε<sub>t</sub>²/h<sub>t</sub>]<br>ω &gt; 0, α ≥ 0, β ≥ 0, α+β ≤ 0.999</div>
+<p>GARCH captures volatility clustering. ω is the baseline variance parameter; α measures shock sensitivity; β governs variance persistence. Use SciPy constrained SLSQP to minimize Gaussian negative log-likelihood on the first 70% of observations. Percentage units improve numerical conditioning; divide the fitted mean and square-root variance by 100 for decimal returns. Then keep coefficients fixed and update variance recursively using only information available before each test observation. Apply normal VaR/ES with the conditional standard deviation. The conditional innovations are still normal, not Student-t; irregular observations are treated as a sequence, an explicit approximation.</p>
+</section>
+<section id="backtesting"><h2>7. Out-of-sample validation</h2>
+<p>Chronologically split 70% training and 30% holdout. For every holdout date t, the 250-observation historical and normal window ends at t−1. GARCH parameters are fitted on training only. Compare realized loss with forecast VaR; strict exceedance defines an exception.</p>
+<div class="formula">I<sub>t</sub> = 1 if L<sub>t</sub> &gt; VaR<sub>t</sub>; otherwise 0<br>n = forecasts, x = Σ I<sub>t</sub>, p = 1−c, p̂ = x/n<br>log L(q) = x ln(q) + (n−x) ln(1−q)<br>LR<sub>UC</sub> = 2[log L(p̂) − log L(p)] ∼ χ²(1)</div>
+<p>Kupiec unconditional coverage asks whether the number of exceptions matches the nominal rate. Christoffersen independence asks whether exceptions cluster. Count transitions n<sub>ij</sub> from previous hit i to current hit j. Define p<sub>01</sub> = n<sub>01</sub> / (n<sub>00</sub>+n<sub>01</sub>), p<sub>11</sub> analogously, and pooled p* = (n<sub>01</sub>+n<sub>11</sub>)/Σn<sub>ij</sub>.</p>
+<div class="formula">log L<sub>independent</sub> = (n<sub>01</sub>+n<sub>11</sub>) ln(p*) + (n<sub>00</sub>+n<sub>10</sub>) ln(1−p*)<br>log L<sub>Markov</sub> = n<sub>01</sub> ln(p<sub>01</sub>) + n<sub>00</sub> ln(1−p<sub>01</sub>) + n<sub>11</sub> ln(p<sub>11</sub>) + n<sub>10</sub> ln(1−p<sub>11</sub>)<br>LR<sub>IND</sub> = 2(log L<sub>Markov</sub> − log L<sub>independent</sub>) ∼ χ²(1)<br>LR<sub>CC</sub> = LR<sub>UC</sub> + LR<sub>IND</sub> ∼ χ²(2)</div>
+<p>These chi-squared laws are asymptotic approximations. The code handles 0·ln(0) as zero and returns unavailable if a transition row has no observations. Standard results use consecutive retained observations; the gap-aware sensitivity omits transitions crossing rejected provider dates, and does not compute CC if discontinuities remain. A p-value below 0.05 flags rejection, not necessarily poor practical usefulness; absence of rejection does not prove a model true. Small tail counts weaken statistical power. Full official trading-session validation would strengthen this experiment.</p>
+</section>
+<section id="stress"><h2>8. Deterministic stress testing in C++</h2>
+<div class="formula">E<sub>i</sub> = V w<sub>i</sub><br>ΔV = Σ E<sub>i</sub> s<sub>i</sub></div>
+<p>An analyst chooses shock s<sub>i</sub> for each share. Uniform −10% produces −€10,000 for a €100,000 fully invested portfolio. Bank-led and energy-led shocks are explicitly hypothetical; no historical event or likelihood is implied. C++ validates finite non-negative exposures and shocks ≥ −100%, accumulates products and checks overflow. Python calculates the same expression independently; the aggregate report checks their agreement to floating-point tolerance.</p>
+</section>
+<section id="optimization"><h2>9. Markowitz portfolio optimization</h2>
+<div class="formula">Σ<sub>ij</sub> = Σ<sub>t</sub> (r<sub>i,t</sub>−μ<sub>i</sub>)(r<sub>j,t</sub>−μ<sub>j</sub>)/(n−1)<br>minimize wᵀΣw &nbsp; subject to Σ w<sub>i</sub> = 1, 0 ≤ w<sub>i</sub> ≤ 1</div>
+<p>The global minimum-variance portfolio is a special case of Markowitz mean-variance optimization: select weights to minimize variance, without estimating a target return. The covariance matrix is estimated on training observations only. SLSQP solves the constrained quadratic objective; scaling the covariance by a positive constant changes conditioning, not its minimizer. Keep those weights fixed in the test interval and compare annualized arithmetic mean and volatility with the equal-weight baseline. We do not optimize on holdout performance or claim future superiority. An efficient frontier, additional constraints and trading costs remain future work.</p>
+</section>
+<section id="code"><h2>10. Implementation walkthrough</h2>
+<h3>Python: the orchestrator and reference implementation</h3>
+<ol><li><code>market_data.py</code>: validate provider identity, date range and numeric observations, write immutable local snapshots and checksums.</li><li><code>data_report.py</code>: check acquisition results and summarize source coverage without publishing prices.</li><li><code>research_panel.py</code>: select audited hashes; read each matching manifest; revalidate adjusted prices and volumes; align the union of provider dates; create a validity mask before computing percentage changes; retain only acceptable adjacent pairs; load local SQLite.</li><li><code>risk_models.py</code>: NumPy arrays for sorted empirical losses; SciPy normal quantiles and likelihood tests; rolling slices avoid look-ahead; constrained optimization estimates GARCH and minimum variance.</li><li><code>research_report.py</code>: form the hypothetical portfolio, split data 70/30, call models and native executables, compare P&amp;L, serialize only aggregate statistics. A nonzero native process exit fails the report rather than silently switching engines.</li></ol>
+<pre><code>sample = x[t-window:t]   # t is excluded
+var = historical(-sample, confidence)[0]
+loss = -x[t]
+exception = loss &gt; var</code></pre>
+<h3>OCaml: pure financial calculations</h3>
+<ol><li><code>financial_math.ml</code>: validate positive prices, compute simple/log returns, recursively process lists and calculate constant-quantity P&amp;L.</li><li><code>risk_statistics.ml</code>: validate confidence and finite losses; copy before sorting to avoid mutating the caller; calculate rank with <code>ceil</code>; loop over the largest k losses; add fractional weight; return tuple <code>(var, es)</code>.</li><li><code>risk_cli.ml</code>: read confidence, observation count and loss values from stdin, convert to floats, call the pure module, print two numbers with 17 significant digits; errors return nonzero.</li><li><code>test_risk_statistics.ml</code> and Python native parity test verify fractional tails and invalid data using synthetic fixtures. Actual-data OCaml parity is not recorded in the initial report; compile locally and rerun to execute it.</li></ol>
+<pre><code>let sorted = Array.copy losses in
+Array.sort Float.compare sorted;
+let rank = int_of_float (ceil (confidence *. float_of_int n)) in
+(* Actual code rounds near integer rank boundaries. *)
+let var = sorted.(max 0 (rank - 1)) in</code></pre>
+<p>OCaml's <code>let … in</code> binds a value within an expression; <code>*.</code> is floating-point multiplication, arrays use zero-based indexing, and tuples carry multiple results. Explicit validation keeps pure functions easy to test.</p>
+<h3>C++: native numerical routines</h3>
+<ol><li><code>stress.hpp</code> uses <code>std::span&lt;const double&gt;</code> for borrowed read-only contiguous exposure/shock arrays; the loop multiplies each exposure by its shock and accumulates P&amp;L.</li><li><code>risk_cli.cpp</code> reads mode and parameters, validates range, uses a seeded random engine and vector of simulated losses, sorts using <code>std::sort</code>, computes the same tail definition and prints results.</li><li>Python calls compiled CLI using <code>subprocess.run</code> (no shell), checks exit status, finite results and agreement. This is native execution, not a measured acceleration claim. C++ Monte Carlo uses O(n log n) sorting and O(n) memory.</li></ol>
+<pre><code>std::mt19937_64 generator(seed);
+std::normal_distribution&lt;double&gt; standard(0.0, 1.0);
+for (double&amp; loss : losses) {
+    loss = -(mu + sigma * standard(generator));
+}
+std::sort(losses.begin(), losses.end());</code></pre>
+<h3>SQL and HTML</h3><p><code>sql/research.sql</code> defines primary keys, foreign keys and positivity constraints. A local temporary database is populated and then atomically replaces the previous one; its provider rows never enter Git. The SQL store can be queried locally, for example:</p>
+<pre><code>SELECT asset_id, COUNT(*) AS observations
+FROM research_returns
+GROUP BY asset_id;</code></pre>
+<p><code>ui/index.html</code> defines semantic panels; <code>style.css</code> handles responsive dark layout; <code>terminal.js</code> fetches aggregate JSON, changes confidence level, scales EUR values linearly by nominal and renders accessible tables. No live feed, new model calibration or private data upload occurs in the static dashboard. The <a href="../powerbi/README.md">Power BI reporting pack</a> provides aggregate CSVs, Power Query M, DAX and a dashboard specification; Desktop validation/PBIX creation remain pending. The optional <a href="../sap/README.md">SAP HANA adapter</a> provides schema, analytics and a locally checked loader; no live SAP database connection is claimed. Jupyter, a full API, PostgreSQL and multivariate Monte Carlo remain on the roadmap.</p>
+</section>
+<section id="run"><h2>11. Run locally</h2>
+<p>The standalone demo opens directly in a modern browser without installing anything. For the source UI, from the cloned repository root in Windows PowerShell:</p>
+<pre><code>git switch main
+git pull --ff-only
+py -3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+<p>Open <a href="http://localhost:8000/ui/">http://localhost:8000/ui/</a>. The published aggregate snapshot is served from the repository. No new download is needed merely to view it. Stop the local server with Ctrl+C.</p>
+<p>For a fresh experiment in Linux/WSL, install Python dependencies, g++ and OCaml compiler. Review source terms and retrieve new snapshots using the acquisition instructions in the README. Use the coverage JSON generated by that run, not the historical report's hashes, unless the original snapshots are available locally.</p>
+<pre><code>mkdir -p _build
+g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror cpp/risk_cli.cpp -o _build/risk_cli
+(cd ocaml &amp;&amp; ocamlc -o ../_build/ocaml_risk risk_statistics.ml risk_cli.ml)
+PYTHONPATH=src python -m athex_risk.research_report \
+  --coverage data/reports/YOUR_RUN/coverage.json \
+  --output data/research_comparison.json \
+  --cpp _build/risk_cli --ocaml _build/ocaml_risk
+ATHEX_CPP_CLI="$PWD/_build/risk_cli" ATHEX_OCAML_CLI="$PWD/_build/ocaml_risk" python -m pytest -v</code></pre>
+<p>Fresh calculations stay in the local ignored data directory; inspect them before publishing aggregate-only reports. Reproducibility requires the exact source bytes, packages and native compiler/library versions. Provider values can be revised. In this initial report the C++ engine ran on actual-data-derived parameters; OCaml actual-data parity is pending.</p>
+</section>
+<section id="interpret"><h2>12. How to interpret the experiment</h2>
+<p>Use <a href="index.html">the terminal</a> and the <a href="../reports/research_comparison_2026-12-27.md">comparison report</a> together. At 99%, historical VaR exceeds normal VaR in this particular window, suggesting a heavier empirical loss tail than the normal approximation. The normal Monte Carlo agrees closely with the analytic method, as expected. GARCH gives another conditional estimate and its backtest should be judged jointly for frequency and clustering. All three rolling models flag conditional-coverage rejection at one or both confidence levels in the retained-sequence tests; report the failures, not only favorable outcomes.</p>
+<p>Minimum variance reduced the test-period annualized volatility in this experiment but also reduced the arithmetic mean. This describes the observed holdout, not an investment conclusion. The current system demonstrates reproducible research and its limitations; additional independent calendar/data reconciliation, robust innovation distributions, multi-asset simulations, benchmark studies and documentation remain future development.</p>
+<p><a href="../reports/research_comparison_2026-12-27.json">Inspect the exact aggregate JSON</a> · <a href="../docs/ROADMAP.md">Development roadmap</a> · <a href="index.html">Return to terminal</a></p>
+</section>
+</main></body></html>

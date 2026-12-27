@@ -1,0 +1,17 @@
+RunId,AssetId,Name,Symbol,Status,FirstDate,LastDate,ProviderRows,KnownClosureRows,TenYearSpan,InResearchPanel,ModelReady
+b24bdfa0a70f5c20,nbg,National Bank of Greece,ETE.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,eurobank,Eurobank,EUROB.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,0,0
+b24bdfa0a70f5c20,alpha,Alpha Bank,ALPHA.AT,schema_validated,2025-07-02,2026-12-23,370,0,0,0,0
+b24bdfa0a70f5c20,piraeus,Piraeus,TPEIR.AT,failed,,,,,,0,0
+b24bdfa0a70f5c20,ppc,Public Power Corporation,PPC.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,motor_oil,Motor Oil,MOH.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,helleniq,HELLENiQ ENERGY,ELPE.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,metlen,METLEN Energy & Metals PLC,MTLN.AT,schema_validated,2025-08-04,2026-12-23,347,0,0,0,0
+b24bdfa0a70f5c20,ote,OTE,HTO.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,jumbo,Jumbo,BELA.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,opap,Allwyn AG (formerly OPAP),ALWN.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,0,0
+b24bdfa0a70f5c20,gek_terna,GEK TERNA,GEKTERNA.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,aia,Athens International Airport,AIA.AT,schema_validated,2024-02-08,2026-12-23,712,0,0,0,0
+b24bdfa0a70f5c20,aegean,Aegean Airlines,AEGN.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,eydap,EYDAP,EYDAP.AT,schema_validated,2010-01-04,2026-12-23,4224,25,1,1,0
+b24bdfa0a70f5c20,athex_general,ATHEX General Index,GD.AT,failed,,,,,,0,0

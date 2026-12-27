@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run_id": "b24bdfa0a70f5c20",
+  "source_report": "research_comparison_2026-12-27.json",
+  "source_report_sha256": "24d77ec91291a8c5a9e9abbcdfd1a5cf5b702c9811bf9ed8e55f5a3dc6b27dd1",
+  "coverage_report": "coverage_2026-12-27.json",
+  "coverage_report_sha256": "06a7655b7400292ca671daaf9499b76f6966aff3c4a55375032bbfc5f13e9cd2",
+  "tables": {
+    "Run.csv": {
+      "rows": 1,
+      "sha256": "ace5573ea4f9ca4d3f4e15731a531fdbafd33cbdffea8842aaa95733c2097720"
+    },
+    "Risk.csv": {
+      "rows": 8,
+      "sha256": "aaa44b9699155d9fe6c031089001f4796231c218a984b94eff5cab90bb9ed3b8"
+    },
+    "Stress.csv": {
+      "rows": 3,
+      "sha256": "31edb0434fa60b9a24d2e95bff30d20f49c7837d3d340b423efb43be19810000"
+    },
+    "Portfolio.csv": {
+      "rows": 2,
+      "sha256": "13a6e6d0f1ac339a69a71390c176a81124335a20a2660cd4973d1b12a86a4f20"
+    },
+    "Weight.csv": {
+      "rows": 18,
+      "sha256": "7768050ffedcebd6c12ca95d410393e2193a45fa9f43455788a99bb8e76268ac"
+    },
+    "Coverage.csv": {
+      "rows": 16,
+      "sha256": "67a162ec8d3cf9234c61d3ee38d33a72b761c72869feddf5c98a628712d52fcf"
+    }
+  },
+  "classification": "aggregate research output; no raw provider observations",
+  "power_bi_validation": "manual Desktop validation pending",
+  "sap_hana_validation": "live database validation pending"
+}

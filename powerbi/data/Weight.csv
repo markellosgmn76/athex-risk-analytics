@@ -1,0 +1,19 @@
+RunId,Portfolio,AssetId,Symbol,Weight
+b24bdfa0a70f5c20,Equal weight,nbg,ETE.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,ppc,PPC.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,motor_oil,MOH.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,helleniq,ELPE.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,ote,HTO.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,jumbo,BELA.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,gek_terna,GEKTERNA.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,aegean,AEGN.AT,0.1111111111111111
+b24bdfa0a70f5c20,Equal weight,eydap,EYDAP.AT,0.1111111111111111
+b24bdfa0a70f5c20,Minimum variance,nbg,ETE.AT,0.0
+b24bdfa0a70f5c20,Minimum variance,ppc,PPC.AT,1.6873108067542476e-17
+b24bdfa0a70f5c20,Minimum variance,motor_oil,MOH.AT,0.10043662406224439
+b24bdfa0a70f5c20,Minimum variance,helleniq,ELPE.AT,0.08505183629447947
+b24bdfa0a70f5c20,Minimum variance,ote,HTO.AT,0.33876789332115737
+b24bdfa0a70f5c20,Minimum variance,jumbo,BELA.AT,0.11809423660463553
+b24bdfa0a70f5c20,Minimum variance,gek_terna,GEKTERNA.AT,0.017643336096954426
+b24bdfa0a70f5c20,Minimum variance,aegean,AEGN.AT,0.027821019439500043
+b24bdfa0a70f5c20,Minimum variance,eydap,EYDAP.AT,0.31218505418102876

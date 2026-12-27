@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-27T18:42:00.989100+00:00",
+  "status": "research_only_unverified_exchange_calendar_and_adjustments",
+  "source_coverage": "coverage_2026-12-27.json",
+  "source_sha256": {
+    "nbg": "9d5dec8dba1ebb3b4db1b4bc13cb1672aaacd1a28d1bfd174070f7cd104ef1dd",
+    "ppc": "96d281c3e193159b577d282b13ec6fb9d95819d94ce9f54abe3b85bd3fe8a642",
+    "motor_oil": "0b47e21c569d10a64c88aa3eb342994c85b5db14f9d51b01cec6741fa707c084",
+    "helleniq": "342f50725741a5ef1cd857308a58b81bb646f85c5234ac4c7f869f35301a4a9e",
+    "ote": "b70993564d8f53aaa99f5bb511160fe32704f2a91f038af930586f96558a5ee2",
+    "jumbo": "2ca9623ebee829ec82fc092b789f2d431432ea455787cf0a2d8de030287d0fe0",
+    "gek_terna": "2c60030cc698312feef5bd416df578e22f4eb95d07fafde8528d2d1fd61f986f",
+    "aegean": "be1b6de6e9d989769db946b7181c8a354257f704d22001c4b3d10aebdb9bd584",
+    "eydap": "095f236833fbb35a52a2079e5d9aab046ec5c3643b73ebe80ba1faa998979372"
+  },
+  "source": "Yahoo Finance adjusted-close snapshots; aggregate research estimates",
+  "universe": [
+    {
+      "id": "nbg",
+      "symbol": "ETE.AT",
+      "name": "National Bank of Greece"
+    },
+    {
+      "id": "ppc",
+      "symbol": "PPC.AT",
+      "name": "Public Power Corporation"
+    },
+    {
+      "id": "motor_oil",
+      "symbol": "MOH.AT",
+      "name": "Motor Oil"
+    },
+    {
+      "id": "helleniq",
+      "symbol": "ELPE.AT",
+      "name": "HELLENiQ ENERGY"
+    },
+    {
+      "id": "ote",
+      "symbol": "HTO.AT",
+      "name": "OTE"
+    },
+    {
+      "id": "jumbo",
+      "symbol": "BELA.AT",
+      "name": "Jumbo"
+    },
+    {
+      "id": "gek_terna",
+      "symbol": "GEKTERNA.AT",
+      "name": "GEK TERNA"
+    },
+    {
+      "id": "aegean",
+      "symbol": "AEGN.AT",
+      "name": "Aegean Airlines"
+    },
+    {
+      "id": "eydap",
+      "symbol": "EYDAP.AT",
+      "name": "EYDAP"
+    }
+  ],
+  "requested_start": "2016-01-01",
+  "quality": {
+    "provider_union_dates": 2730,
+    "complete_dates": 2730,
+    "zero_volume_or_incomplete_dates": 11,
+    "known_closure_dates_in_period": 0,
+    "eligible_return_rows": 2711,
+    "excluded_candidate_pairs": 18,
+    "large_asset_moves_abs_gt_25pct": 8,
+    "first_return_date": "2016-01-05",
+    "last_return_date": "2026-12-23"
+  },
+  "capital_eur": 100000.0,
+  "window_observations": 250,
+  "train_observations": 1897,
+  "test_observations": 814,
+  "train_end": "2023-09-13",
+  "test_start": "2023-09-14",
+  "assumptions": [
+    "Fixed daily-rebalanced equal-weight hypothetical portfolio; no costs or leverage.",
+    "Nine selected current equities; survivorship and selection bias.",
+    "Provider adjusted prices and exchange calendar not independently verified.",
+    "Positive volume and aligned consecutive provider dates; removed pairs not imputed.",
+    "One retained observation ahead, a proxy for a trading day; gaps complicate GARCH and backtests.",
+    "Backtest standard UC/IND/CC uses retained observations; gap-aware IND excludes discontinuities and CC is unavailable when gaps exist.",
+    "GARCH fitted on first 70%, fixed parameters updated recursively on realized returns.",
+    "Annualization uses 252 as a convention, not verified session count.",
+    "No raw prices, individual returns or forecast series are published."
+  ],
+  "garch": {
+    "parameters": {
+      "mu_pct": 0.12958187604537574,
+      "omega_pct_squared": 0.10934305136915733,
+      "alpha": 0.10703507095648077,
+      "beta": 0.8479178394417815,
+      "initial_variance_pct_squared": 2.8041699217048883,
+      "negative_log_likelihood": 3337.129607260921
+    },
+    "persistence": 0.9549529103982622
+  },
+  "simulation": {
+    "native_cpp": true,
+    "seed": 42,
+    "draws": 200000,
+    "scope": "univariate normal portfolio loss, not multivariate path simulation",
+    "native_ocaml": false
+  },
+  "comparisons": [
+    {
+      "confidence": 0.95,
+      "models": [
+        {
+          "model": "Historical",
+          "var": 0.01588794201494359,
+          "es": 0.02512714522945072,
+          "var_eur": 1588.794201494359,
+          "es_eur": 2512.714522945072,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 42,
+            "exception_rate": 0.051597051597051594,
+            "expected_exceptions": 40.70000000000004,
+            "kupiec_lr": 0.043274834834903686,
+            "kupiec_p": 0.8352086322678332,
+            "christoffersen_ind_lr": 14.499469799750727,
+            "christoffersen_ind_p": 0.0001401989967654303,
+            "christoffersen_cc_p": 0.0006951573624115014,
+            "transition_counts": [
+              738,
+              33,
+              33,
+              9
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 42,
+              "exception_rate": 0.051597051597051594,
+              "expected_exceptions": 40.70000000000004,
+              "kupiec_lr": 0.043274834834903686,
+              "kupiec_p": 0.8352086322678332,
+              "christoffersen_ind_lr": 14.499469799750727,
+              "christoffersen_ind_p": 0.0001401989967654303,
+              "christoffersen_cc_p": 0.0006951573624115014,
+              "transition_counts": [
+                738,
+                33,
+                33,
+                9
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "Parametric normal",
+          "var": 0.017269431251073206,
+          "es": 0.022027860958560803,
+          "var_eur": 1726.9431251073206,
+          "es_eur": 2202.7860958560805,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 38,
+            "exception_rate": 0.04668304668304668,
+            "expected_exceptions": 40.70000000000004,
+            "kupiec_lr": 0.19262929100693782,
+            "kupiec_p": 0.6607372318642877,
+            "christoffersen_ind_lr": 17.927251025447845,
+            "christoffersen_ind_p": 2.2951124179507746e-05,
+            "christoffersen_cc_p": 0.00011622993178245562,
+            "transition_counts": [
+              746,
+              29,
+              29,
+              9
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 38,
+              "exception_rate": 0.04668304668304668,
+              "expected_exceptions": 40.70000000000004,
+              "kupiec_lr": 0.19262929100693782,
+              "kupiec_p": 0.6607372318642877,
+              "christoffersen_ind_lr": 17.927251025447845,
+              "christoffersen_ind_p": 2.2951124179507746e-05,
+              "christoffersen_cc_p": 0.00011622993178245562,
+              "transition_counts": [
+                746,
+                29,
+                29,
+                9
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "Gaussian GARCH(1,1)",
+          "var": 0.025091527454423907,
+          "es": 0.03179497795343924,
+          "var_eur": 2509.152745442391,
+          "es_eur": 3179.497795343924,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 27,
+            "exception_rate": 0.033169533169533166,
+            "expected_exceptions": 40.70000000000004,
+            "kupiec_lr": 5.480166059010855,
+            "kupiec_p": 0.01923343176232562,
+            "christoffersen_ind_lr": 6.537825693369456,
+            "christoffersen_ind_p": 0.010560434359873814,
+            "christoffersen_cc_p": 0.002456553626386678,
+            "transition_counts": [
+              763,
+              23,
+              23,
+              4
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 27,
+              "exception_rate": 0.033169533169533166,
+              "expected_exceptions": 40.70000000000004,
+              "kupiec_lr": 5.480166059010855,
+              "kupiec_p": 0.01923343176232562,
+              "christoffersen_ind_lr": 6.537825693369456,
+              "christoffersen_ind_p": 0.010560434359873814,
+              "christoffersen_cc_p": 0.002456553626386678,
+              "transition_counts": [
+                763,
+                23,
+                23,
+                4
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "C++ normal Monte Carlo",
+          "var": 0.017279266509423477,
+          "es": 0.022076943575616452,
+          "var_eur": 1727.9266509423478,
+          "es_eur": 2207.694357561645,
+          "backtest": null,
+          "difference_vs_analytic_var_eur": 0.9835258350271436,
+          "difference_vs_analytic_es_eur": 4.908261705564854
+        }
+      ],
+      "ocaml_historical": null
+    },
+    {
+      "confidence": 0.99,
+      "models": [
+        {
+          "model": "Historical",
+          "var": 0.030233367062648883,
+          "es": 0.04327154770911289,
+          "var_eur": 3023.336706264888,
+          "es_eur": 4327.154770911288,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 11,
+            "exception_rate": 0.013513513513513514,
+            "expected_exceptions": 8.140000000000008,
+            "kupiec_lr": 0.9144742203891951,
+            "kupiec_p": 0.3389300568545125,
+            "christoffersen_ind_lr": 21.77677944872896,
+            "christoffersen_ind_p": 3.0628468040732104e-06,
+            "christoffersen_cc_p": 1.18210722577023e-05,
+            "transition_counts": [
+              795,
+              7,
+              7,
+              4
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 11,
+              "exception_rate": 0.013513513513513514,
+              "expected_exceptions": 8.140000000000008,
+              "kupiec_lr": 0.9144742203891951,
+              "kupiec_p": 0.3389300568545125,
+              "christoffersen_ind_lr": 21.77677944872896,
+              "christoffersen_ind_p": 3.0628468040732104e-06,
+              "christoffersen_cc_p": 1.18210722577023e-05,
+              "transition_counts": [
+                795,
+                7,
+                7,
+                4
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "Parametric normal",
+          "var": 0.025030042054256713,
+          "es": 0.028888929842673765,
+          "var_eur": 2503.0042054256714,
+          "es_eur": 2888.8929842673765,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 14,
+            "exception_rate": 0.0171990171990172,
+            "expected_exceptions": 8.140000000000008,
+            "kupiec_lr": 3.506196219044199,
+            "kupiec_p": 0.061139677534205523,
+            "christoffersen_ind_lr": 17.24300390078217,
+            "christoffersen_ind_p": 3.289064365407342e-05,
+            "christoffersen_cc_p": 3.121536676396402e-05,
+            "transition_counts": [
+              789,
+              10,
+              10,
+              4
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 14,
+              "exception_rate": 0.0171990171990172,
+              "expected_exceptions": 8.140000000000008,
+              "kupiec_lr": 3.506196219044199,
+              "kupiec_p": 0.061139677534205523,
+              "christoffersen_ind_lr": 17.24300390078217,
+              "christoffersen_ind_p": 3.289064365407342e-05,
+              "christoffersen_cc_p": 3.121536676396402e-05,
+              "transition_counts": [
+                789,
+                10,
+                10,
+                4
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "Gaussian GARCH(1,1)",
+          "var": 0.03602430855223103,
+          "es": 0.041460526981643625,
+          "var_eur": 3602.4308552231028,
+          "es_eur": 4146.0526981643625,
+          "backtest": {
+            "forecasts": 814,
+            "exceptions": 9,
+            "exception_rate": 0.011056511056511056,
+            "expected_exceptions": 8.140000000000008,
+            "kupiec_lr": 0.08873725572632907,
+            "kupiec_p": 0.7657886531953222,
+            "christoffersen_ind_lr": 9.07788054847147,
+            "christoffersen_ind_p": 0.002587197231480093,
+            "christoffersen_cc_p": 0.01022101992622993,
+            "transition_counts": [
+              797,
+              7,
+              7,
+              2
+            ],
+            "omitted_transitions": 0,
+            "gap_aware": {
+              "forecasts": 814,
+              "exceptions": 9,
+              "exception_rate": 0.011056511056511056,
+              "expected_exceptions": 8.140000000000008,
+              "kupiec_lr": 0.08873725572632907,
+              "kupiec_p": 0.7657886531953222,
+              "christoffersen_ind_lr": 9.07788054847147,
+              "christoffersen_ind_p": 0.002587197231480093,
+              "christoffersen_cc_p": 0.01022101992622993,
+              "transition_counts": [
+                797,
+                7,
+                7,
+                2
+              ],
+              "omitted_transitions": 0
+            }
+          }
+        },
+        {
+          "model": "C++ normal Monte Carlo",
+          "var": 0.02512043043959923,
+          "es": 0.028958646810801576,
+          "var_eur": 2512.043043959923,
+          "es_eur": 2895.8646810801574,
+          "backtest": null,
+          "difference_vs_analytic_var_eur": 9.038838534251859,
+          "difference_vs_analytic_es_eur": 6.971696812781147
+        }
+      ],
+      "ocaml_historical": null
+    }
+  ],
+  "stress": [
+    {
+      "scenario": "Uniform -10%",
+      "shocks": {
+        "nbg": -0.1,
+        "ppc": -0.1,
+        "motor_oil": -0.1,
+        "helleniq": -0.1,
+        "ote": -0.1,
+        "jumbo": -0.1,
+        "gek_terna": -0.1,
+        "aegean": -0.1,
+        "eydap": -0.1
+      },
+      "python_pnl_eur": -10000.0,
+      "cpp_pnl_eur": -10000.0
+    },
+    {
+      "scenario": "Bank-led shock",
+      "shocks": {
+        "nbg": -0.2,
+        "ppc": -0.05,
+        "motor_oil": -0.05,
+        "helleniq": -0.05,
+        "ote": -0.05,
+        "jumbo": -0.05,
+        "gek_terna": -0.05,
+        "aegean": -0.05,
+        "eydap": -0.05
+      },
+      "python_pnl_eur": -6666.666666666667,
+      "cpp_pnl_eur": -6666.666666666667
+    },
+    {
+      "scenario": "Energy-led shock",
+      "shocks": {
+        "nbg": -0.03,
+        "ppc": -0.2,
+        "motor_oil": -0.2,
+        "helleniq": -0.2,
+        "ote": -0.03,
+        "jumbo": -0.03,
+        "gek_terna": -0.03,
+        "aegean": -0.03,
+        "eydap": -0.03
+      },
+      "python_pnl_eur": -8666.666666666668,
+      "cpp_pnl_eur": -8666.666666666666
+    }
+  ],
+  "portfolios": {
+    "equal_weights": {
+      "nbg": 0.1111111111111111,
+      "ppc": 0.1111111111111111,
+      "motor_oil": 0.1111111111111111,
+      "helleniq": 0.1111111111111111,
+      "ote": 0.1111111111111111,
+      "jumbo": 0.1111111111111111,
+      "gek_terna": 0.1111111111111111,
+      "aegean": 0.1111111111111111,
+      "eydap": 0.1111111111111111
+    },
+    "minimum_variance_weights": {
+      "nbg": 0.0,
+      "ppc": 1.6873108067542476e-17,
+      "motor_oil": 0.10043662406224439,
+      "helleniq": 0.08505183629447947,
+      "ote": 0.33876789332115737,
+      "jumbo": 0.11809423660463553,
+      "gek_terna": 0.017643336096954426,
+      "aegean": 0.027821019439500043,
+      "eydap": 0.31218505418102876
+    },
+    "equal_weight_test": {
+      "annualized_arithmetic_return": 0.2790512042842419,
+      "annualized_volatility": 0.1692090344700988
+    },
+    "minimum_variance_test": {
+      "annualized_arithmetic_return": 0.23077660163464145,
+      "annualized_volatility": 0.1625491637781316
+    }
+  }
+}

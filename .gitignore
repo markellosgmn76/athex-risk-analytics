@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local market data and generated native builds (never publish provider data)
+data/
+!data/README.md
+_build/
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.exe
+/ocaml/returns_test
+/cpp/stress_test
