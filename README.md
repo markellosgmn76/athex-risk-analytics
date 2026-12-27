@@ -1,103 +1,84 @@
 # ATHEX Risk Analytics
 
-Multi-language quantitative market risk modelling and portfolio analysis for the Athens Stock Exchange (ATHEX).
+**Quantitative Market Risk Modelling & Portfolio Analysis**
 
-**Development status:** exploratory research prototype. Actual provider snapshots support a nine-equity research experiment, local SQLite store, aggregate risk comparison and original static terminal. Full exchange calendar, corporate-action and independent daily price validation remain pending; results are not production-validated. Test fixtures and stress/Monte Carlo scenarios are explicitly synthetic or hypothetical.
+A personal, educational portfolio project exploring how historical market data from the Athens Stock Exchange can be transformed into interpretable equity-risk estimates. The goal is to demonstrate quantitative reasoning, reproducible data handling, software engineering and model evaluation at a junior analyst level.
 
-## Scope
+**Research prototype — not an investment product, live market feed or independently validated risk system.**
 
-Build an auditable research workflow for 15 candidate equities and one market benchmark. The project's focus is equity market risk, not credit default probability or investment advice.
+## Try it first
 
-| Layer | Technology | Status |
-| --- | --- | --- |
-| Data collection and validation | Python / pandas / yfinance | Live acquisition attempted for all 16 instruments; metadata reports available |
-| Financial mathematics | OCaml | Simple/log returns and position P&L implemented; native checks passed in CI |
-| Numerical scenario computation | C++20 | Initial deterministic batch scenario P&L implemented; native checks passed |
-| Research reference | Python / NumPy | Simple returns, risk reference, GARCH, backtesting and minimum-variance optimization |
-| Storage and ETL | SQLite, SQL, Python | Local audited snapshot and research-return store; PostgreSQL planned |
-| VaR, ES, GARCH, Monte Carlo, backtesting, optimization | OCaml, C++, Python | Experimental historical/normal VaR and ES, Gaussian GARCH, univariate C++ Monte Carlo, UC/IND/CC, stress and minimum variance |
-| Application | HTML/CSS/JavaScript | Static aggregate terminal and methodology guide; API planned |
-| Reporting | Power BI, Power Query (M), DAX | Tested aggregate CSV export, report-build instructions and measures; Desktop/PBIX validation pending |
-| Enterprise integration | SAP HANA SQL / optional Python hdbcli | Schema, analytics and loader dry-run; live HANA connection pending |
-| Research notebooks | Jupyter | Planned |
+### [Open the downloadable HTML demo →](demo/ATHEX_Risk_Analytics.html)
 
-OCaml owns pure financial/statistical functions. C++ will handle workload-intensive numerical loops when profiling establishes a benefit. Python handles data engineering, econometrics, integration and reference computations. Native executables are called via stdin/stdout; no Python extension bindings or measured acceleration claim. OCaml historical VaR/ES is implemented; actual-data parity is pending in the initial report.
+1. Open the linked file on GitHub and click **Download raw file** (or download it from the repository ZIP).
+2. Open `ATHEX_Risk_Analytics.html` in your browser.
+3. Switch between 95% and 99% confidence, change the hypothetical portfolio nominal and inspect the comparative results, backtests, stress scenarios and allocations.
+4. Select **Methodology & guide** to read the embedded instructions, formulas, code walkthrough and limitations.
 
-## Open the research terminal
+The standalone demo needs **no server, package installation, API key or internet connection** to display the embedded published aggregate results. External source/documentation links need internet access. Changing the nominal scales existing EUR estimates; it does not fit new models or download fresh data.
 
-- [Risk terminal HTML](ui/index.html) and [technical methodology guide](ui/methodology.html). Run the repository locally to view the interactive terminal.
-- [Actual aggregate risk comparison](reports/research_comparison_2026-12-27.md) ([JSON](reports/research_comparison_2026-12-27.json)). Nine equities, 2,711 aligned returns, 814 holdout observations, hypothetical EUR 100,000 portfolio. Data coverage is provisional. No independent daily benchmark comparison is possible yet: the General Index daily response was rejected.
-- [Data quality findings](reports/data_quality_findings_2026-12-27.md), including 2015 closure and corporate events.
+[Separate methodology HTML](ui/methodology.html) · [Research results](reports/research_comparison_2026-12-27.md) · [Data quality audit](reports/data_quality_findings_2026-12-27.md) · [Automated checks](https://github.com/markellosgmn76/athex-risk-analytics/actions)
 
-From the repository root, run `python -m http.server 8000 --bind 127.0.0.1` and open [http://localhost:8000/ui/](http://localhost:8000/ui/). The terminal consumes aggregate report data, not a live feed. Do not expose this local server or publish raw market observations.
+## What the project does
 
-## Start here (Windows PowerShell)
+- Acquires historical daily equity data and records data provenance, missing observations and known market closures.
+- Transforms selected series into aligned returns and stores them locally in SQLite.
+- Estimates historical and parametric Value at Risk (VaR), Expected Shortfall (ES), Gaussian GARCH(1,1), and univariate Monte Carlo.
+- Evaluates rolling forecasts with Kupiec and Christoffersen backtests, runs hypothetical stress scenarios, and compares an equal-weight portfolio with a training-only minimum-variance allocation.
+- Exports aggregate findings to an interactive original HTML research terminal and a Power BI reporting pack.
 
-Clone the repository and switch to the foundation branch while the changes await review.
+![ATHEX research pipeline: data, validation, risk engines and reporting](docs/images/architecture.svg)
+
+## Research experiment
+
+The acquisition targeted 15 equities and the General Index, with 14 equity snapshots passing initial schema checks. Eleven span at least a decade; nine selected equities are used in the published research experiment.
+
+| | |
+| --- | ---: |
+| Research period | Jan 2016 – Dec 2026 |
+| Aligned historical returns | 2,711 |
+| Training / holdout | 1,897 / 814 |
+| Hypothetical portfolio | EUR 100,000 |
+| Historical VaR at 99% | EUR 3,023.34 |
+| Historical ES at 99% | EUR 4,327.15 |
+
+![99% VaR and Expected Shortfall comparison, generated from actual published aggregate results](docs/images/risk_comparison.svg)
+
+Historical VaR exceeds the normal parametric estimate in this window. C++ Monte Carlo approximates the same normal law as the analytic estimate; it is not an independent model confirmation. The rolling backtests flag conditional-coverage rejection at one or both confidence levels, which is reported rather than hidden. The General Index daily response was rejected, so no independent daily benchmark comparison is claimed.
+
+Full analysis: [comparison report](reports/research_comparison_2026-12-27.md) · [coverage](reports/coverage_2026-12-27.md) · [source provenance](docs/DATA_SOURCES.md).
+
+## Technologies
+
+| Technology | Role |
+| --- | --- |
+| Python (NumPy, pandas, SciPy) | ETL, risk reference, econometrics, backtesting, optimization |
+| C++20 | Fixed-position stress and univariate normal Monte Carlo, executed in the research run |
+| OCaml | Pure financial mathematics, empirical historical VaR/ES CLI; synthetic native parity tested, actual-data parity pending |
+| SQL / SQLite | Local auditable research store |
+| HTML / CSS / JavaScript | Interactive aggregate risk terminal and technical handbook |
+| Power BI / Power Query M / DAX | [Reporting pack](powerbi/README.md): six aggregate tables, measures and report-build guide; Desktop PBIX validation pending |
+| SAP HANA | [Optional sandbox adapter](sap/README.md): schema, analytics, dry-run loader; no live HANA or ERP deployment |
+| pytest / GitHub Actions | Unit tests, native compiler checks, cross-language parity and offline demo tests |
+
+## Reproduce the project (optional)
+
+The demo is the fastest way to review the project. To run the source UI locally on Windows:
 
 ```powershell
 git clone https://github.com/markellosgmn76/athex-risk-analytics.git
 cd athex-risk-analytics
-git switch feature/project-foundation
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pytest -v
+py -3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-See [Milestone 01](docs/MILESTONE_01.md) for formulas, architecture, expected contract, limitations and a learner exercise.
+Open [http://localhost:8000/ui/](http://localhost:8000/ui/). For the underlying data acquisition, native builds, Python tests and report generation, follow [the development guide](docs/DEVELOPMENT.md).
 
-## Historical data acquisition (Milestone 02)
+## Limitations and next steps
 
-See [data sources and reproducible acquisition instructions](docs/DATA_SOURCES.md) and [actual coverage](reports/coverage_2026-12-27.md). See the [data quality findings](reports/data_quality_findings_2026-12-27.md) for missing observations, corporate events and 2015 closure rows. All raw observations stay local.
+The provider snapshot contains adjusted closes and documented coverage issues, including the 2015 market closure, missing rows, zero-volume observations and corporate-event boundaries. The full exchange calendar, equity adjustments and independent daily prices are not yet verified. No missing prices were invented; raw provider prices remain local, and only aggregate results and audit metadata are published. Stress shocks and Monte Carlo draws are explicitly hypothetical.
 
-### Retrieve one instrument locally
+The current scope is intentionally bounded. Actual-data OCaml parity, an independently verified benchmark, browser/desktop validation of the reporting deliverables, and model-quality improvements remain future exercises. [Development roadmap](docs/ROADMAP.md).
 
-Review the [provider documentation](https://ranaroussi.github.io/yfinance/index.html) and applicable provider terms before using Yahoo Finance data. The [ETE.AT provider history page](https://finance.yahoo.com/quote/ETE.AT/history/) was identified as National Bank of Greece in EUR. This does not verify its entire historic series or authorize publication.
+---
 
-From the repository root, after installation and only if your intended personal research use permits:
-
-```powershell
-$env:PYTHONPATH = "src"
-.\.venv\Scripts\python.exe -m athex_risk.market_data --asset nbg --start 2015-01-01 --end 2026-12-27 --acknowledge-personal-use
-```
-
-The end date is exclusive; use a date no later than today in Athens. The program fails explicitly when the provider fails, the mapping is pending, or the data violates schema checks. Do not silently fill missing prices. Files are stored under git-ignored `data/raw/nbg/<run-id>/`:
-
-- `history.csv`: provider-returned data as a serialized snapshot (not raw HTTP response).
-- `prices.csv`: normalized session-level observations.
-- `manifest.json`: source, time, requested/observed date range, observation count, currency and SHA-256 digests.
-
-Do not commit, publish, or redistribute provider observations unless applicable terms expressly allow it. Independently validate the trading calendar, corporate actions, identity continuity and coverage before using the data for risk calculations.
-
-### Native checks (Linux/WSL with compiler installed)
-
-```bash
-(cd ocaml && ocamlc -o returns_test financial_math.ml test_financial_math.ml && ./returns_test)
-g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic cpp/test_stress.cpp -o /tmp/athex-stress-test
-/tmp/athex-stress-test
-```
-
-The tests use explicitly synthetic fixtures. [Foundation CI run](https://github.com/markellosgmn76/athex-risk-analytics/actions/runs/52151086851) passed Python (8 tests and 10 subtests), C++ and OCaml checks. C++ performance has not been benchmarked. See [the roadmap](docs/ROADMAP.md) for pending work.
-
-## Reproduce the research experiment (Linux/WSL)
-
-After retrieving snapshots locally, use the generated coverage report matching their exact SHA-256 digests, rather than expecting the published metadata to include underlying prices. Review source terms before retrieval. Parameters, native execution status and assumptions are included in output JSON.
-
-```bash
-mkdir -p _build
-g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror cpp/risk_cli.cpp -o _build/risk_cli
-(cd ocaml && ocamlc -o ../_build/ocaml_risk risk_statistics.ml risk_cli.ml)
-PYTHONPATH=src python -m athex_risk.research_report \
-  --coverage data/reports/YOUR_RUN/coverage.json \
-  --output data/research_comparison.json \
-  --cpp _build/risk_cli --ocaml _build/ocaml_risk
-ATHEX_CPP_CLI="$PWD/_build/risk_cli" ATHEX_OCAML_CLI="$PWD/_build/ocaml_risk" python -m pytest -v
-```
-
-The local SQLite database is written to `data/research.sqlite`. Read the HTML methodology guide for equations, implementation walkthrough and limitations. The current report executes native C++ Monte Carlo and stress; OCaml actual-data parity is not yet executed in that report. Model comparisons include rejected statistical tests; no production calibration claim.
-
-## Reporting and enterprise integration
-
-- [Power BI reporting pack](powerbi/README.md): six normalized aggregate CSV tables, reproducible hashes, model relationships, Power Query M, DAX measures, theme and five-page dashboard specification. Direct Desktop validation and PBIX creation remain pending.
-- [SAP HANA adapter](sap/README.md): optional authorized sandbox only; column-store schema, read-only analytics and checksum-validating dry-run/opt-in upload. No live HANA execution or SAP FI/CO deployment has been completed.
-- The reporting exporter verifies source hashes, preserves missing values as NULL/BLANK and prevents ambiguous summing of alternative risk models. Tests reconcile aggregate results and exercise SQL on SQLite (not SAP HANA). All published data is aggregate-only.
+Maintained as a learning and portfolio project by [Markellos (markellosgmn76)](https://github.com/markellosgmn76).
