@@ -50,6 +50,7 @@ class MarketDataTest(unittest.TestCase):
             history_metadata={
                 "symbol": "ETE.AT", "currency": "EUR",
                 "exchangeTimezoneName": "Europe/Athens", "exchangeName": "ATH",
+                "instrumentType": "EQUITY",
             },
         )
         provider = SimpleNamespace(Ticker=lambda symbol: ticker, __version__="test-fixture")
@@ -70,8 +71,12 @@ class MarketDataTest(unittest.TestCase):
     def test_mapping_gate(self):
         path = Path("config/assets.json")
         self.assertEqual(resolve_asset("nbg", path)["provider_symbol"], "ETE.AT")
-        with self.assertRaises(ValueError):
-            resolve_asset("eurobank", path)
+        self.assertEqual(resolve_asset("eurobank", path)["provider_symbol"], "EUROB.AT")
+        with tempfile.TemporaryDirectory() as tmp:
+            pending = Path(tmp) / "assets.json"
+            pending.write_text(json.dumps([{"id":"test","mapping_status":"pending","provider_symbol":None}]))
+            with self.assertRaises(ValueError):
+                resolve_asset("test", pending)
 
 
 if __name__ == "__main__":
