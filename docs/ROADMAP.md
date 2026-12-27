@@ -1,10 +1,11 @@
 # Development roadmap
 
-Status: foundation branch under development. The candidate universe is not a verified historical constituent list. No verified live market dataset or calibrated risk results are included.
+Status: foundation branch under development. The candidate universe is not a verified historical constituent list. Actual local acquisition and metadata reports exist; no model-ready market dataset or calibrated risk results are included.
 
 - [x] Establish candidate universe: 15 equities and one benchmark.
 - [x] Identify the first provider mapping and implement daily snapshot validation and provenance.
-- [ ] Obtain live provider snapshots, verify listing identities, corporate actions, calendar coverage and usage rights.
+- [x] Attempt live provider acquisition for all 16 targets and audit official monthly reference files; publish metadata-only reports.
+- [ ] Verify listing identities, corporate actions, full calendar coverage, independent prices and usage rights; resolve rejected series.
 - [ ] Implement PostgreSQL ingestion and reproducible ETL.
 - [x] Implement initial OCaml return and position P&L functions; native compiler and checks passed in CI.
 - [x] Write initial C++ deterministic scenario kernel and native checks.
