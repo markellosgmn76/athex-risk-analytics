@@ -1,0 +1,7 @@
+{
+  "name": "ATHEX Research",
+  "dataColors": ["#55B5B2", "#E5A56B", "#7098DD", "#A9BD86", "#C7839F", "#929FB1"],
+  "background": "#0F1720",
+  "foreground": "#E7EDF5",
+  "tableAccent": "#55B5B2"
+}
