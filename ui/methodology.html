@@ -91,7 +91,7 @@ std::sort(losses.begin(), losses.end());</code></pre>
 <pre><code>SELECT asset_id, COUNT(*) AS observations
 FROM research_returns
 GROUP BY asset_id;</code></pre>
-<p><code>ui/index.html</code> defines semantic panels; <code>style.css</code> handles responsive dark layout; <code>terminal.js</code> fetches aggregate JSON, changes confidence level, scales EUR values linearly by nominal and renders accessible tables. No live feed, new model calibration or private data upload occurs in the static dashboard. Power BI, Jupyter, a full API, PostgreSQL and multivariate Monte Carlo remain on the roadmap.</p>
+<p><code>ui/index.html</code> defines semantic panels; <code>style.css</code> handles responsive dark layout; <code>terminal.js</code> fetches aggregate JSON, changes confidence level, scales EUR values linearly by nominal and renders accessible tables. No live feed, new model calibration or private data upload occurs in the static dashboard. The <a href="../powerbi/README.md">Power BI reporting pack</a> provides aggregate CSVs, Power Query M, DAX and a dashboard specification; Desktop validation/PBIX creation remain pending. The optional <a href="../sap/README.md">SAP HANA adapter</a> provides schema, analytics and a locally checked loader; no live SAP database connection is claimed. Jupyter, a full API, PostgreSQL and multivariate Monte Carlo remain on the roadmap.</p>
 </section>
 <section id="run"><h2>11. Run locally</h2>
 <p>From the cloned repository root on Windows PowerShell, use the existing branch:</p>
