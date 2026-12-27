@@ -11,8 +11,8 @@ Build an auditable research workflow for 15 candidate equities and one market be
 | Layer | Technology | Status |
 | --- | --- | --- |
 | Data collection and validation | Python / pandas / yfinance | Initial implementation; live retrieval pending |
-| Financial mathematics | OCaml | Simple/log returns and position P&L implemented; compile verification pending |
-| Numerical scenario computation | C++20 | Initial deterministic batch scenario P&L implemented |
+| Financial mathematics | OCaml | Simple/log returns and position P&L implemented; native checks passed in CI |
+| Numerical scenario computation | C++20 | Initial deterministic batch scenario P&L implemented; native checks passed |
 | Research reference | Python / NumPy | Initial simple returns |
 | Storage and ETL | PostgreSQL, SQL, Python | Planned |
 | VaR, ES, GARCH, Monte Carlo, backtesting, optimization | OCaml, C++, Python | Planned |
@@ -63,4 +63,4 @@ g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic cpp/test_stress.cpp -o /tmp/athex-st
 /tmp/athex-stress-test
 ```
 
-The tests use explicitly synthetic fixtures. C++ performance has not been benchmarked. See [the roadmap](docs/ROADMAP.md) for pending work.
+The tests use explicitly synthetic fixtures. [Foundation CI run](https://github.com/markellosgmn76/athex-risk-analytics/actions/runs/52151086851) passed Python (8 tests and 10 subtests), C++ and OCaml checks. C++ performance has not been benchmarked. See [the roadmap](docs/ROADMAP.md) for pending work.
