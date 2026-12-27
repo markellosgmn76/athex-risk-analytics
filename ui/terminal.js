@@ -76,16 +76,22 @@ function render() {
 }
 async function load() {
   try {
-    const response=await fetch("../reports/research_comparison_2026-12-27.json");
-    if(!response.ok)throw Error("HTTP "+response.status);
-    report=await response.json();
+    const embedded=$("embedded-risk-report");
+    if(embedded) {
+      // The generated standalone HTML embeds only the published aggregate report.
+      report=JSON.parse(embedded.textContent);
+    } else {
+      const response=await fetch("../reports/research_comparison_2026-12-27.json");
+      if(!response.ok)throw Error("HTTP "+response.status);
+      report=await response.json();
+    }
     if(report.schema_version!==1)throw Error("Unsupported report schema");
     render();$("error").hidden=true;$("results").hidden=false;
     $("confidence").disabled=false;$("capital").disabled=false;
     $("confidence").addEventListener("change",render);
     $("capital").addEventListener("change",render);
   } catch(e) {
-    $("error").textContent="Could not load the aggregate report. From the repository root run python -m http.server 8000 --bind 127.0.0.1, then open http://localhost:8000/ui/. "+e.message;
+    $("error").textContent="Could not load the aggregate report. Open a freshly downloaded standalone demo, or serve the repository locally. "+e.message;
   }
 }
 load();
