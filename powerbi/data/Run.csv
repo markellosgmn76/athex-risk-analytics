@@ -1,0 +1,2 @@
+RunId,GeneratedAtUtc,Status,FirstReturnDate,LastReturnDate,CapitalEUR,WindowObservations,TrainObservations,TestObservations,EligibleReturnRows,ExcludedCandidatePairs,LargeAssetMoves,Equities,NativeCpp,NativeOcaml
+b24bdfa0a70f5c20,2026-12-27T18:42:00.989100+00:00,research_only_unverified_exchange_calendar_and_adjustments,2016-01-05,2026-12-23,100000.0,250,1897,814,2711,18,8,9,1,0
