@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install numpy pandas pytest openpyxl
+      - run: python -m pip install numpy pandas scipy pytest openpyxl
       - run: python -m pytest -v
 
   cpp:
@@ -32,4 +32,29 @@ jobs:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y ocaml
       - working-directory: ocaml
-        run: ocamlc -o returns_test financial_math.ml test_financial_math.ml && ./returns_test
+        run: |
+          ocamlc -o returns_test financial_math.ml test_financial_math.ml
+          ./returns_test
+          ocamlc -o /tmp/athex-ocaml-test risk_statistics.ml test_risk_statistics.ml
+          /tmp/athex-ocaml-test
+
+  native-parity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y ocaml
+      - run: python -m pip install numpy pandas scipy pytest openpyxl
+      - run: |
+          g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror cpp/risk_cli.cpp -o /tmp/athex-cpp-risk
+          (cd ocaml && ocamlc -o /tmp/athex-ocaml-risk risk_statistics.ml risk_cli.ml)
+          ATHEX_CPP_CLI=/tmp/athex-cpp-risk ATHEX_OCAML_CLI=/tmp/athex-ocaml-risk python -m pytest -v
+
+  terminal:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node --check ui/terminal.js
+      - run: node tests/test_terminal.cjs
