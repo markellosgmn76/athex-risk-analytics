@@ -15,6 +15,8 @@ Status: exploratory research prototype, not production-validated. Actual provide
 - [ ] Extend C++ to correlated multi-asset Monte Carlo and benchmark native performance.
 - [ ] Add robust residual diagnostics, Student-t GARCH, efficient frontier and independent benchmark comparison.
 - [x] Build original responsive static risk terminal and full HTML methodology guide.
+- [x] Package a single-file offline portfolio demo with embedded aggregate results, usage instructions and mathematical handbook; verify DOM contract and generation consistency.
+- [ ] Review the demo visually in a browser and collect user feedback before expanding scope.
 - [ ] Implement API/backend, database migrations/PostgreSQL and dynamic research runs.
 - [x] Generate tested aggregate reporting CSVs, Power Query M, DAX measures, model/visual specification and theme.
 - [ ] Import and evaluate the DAX/Power Query in Power BI Desktop, create/save the PBIX and capture validated report screenshots.
