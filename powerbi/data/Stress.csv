@@ -1,0 +1,4 @@
+RunId,Scenario,PythonPnLEUR,CppPnLEUR
+b24bdfa0a70f5c20,Uniform -10%,-10000.0,-10000.0
+b24bdfa0a70f5c20,Bank-led shock,-6666.666666666667,-6666.666666666667
+b24bdfa0a70f5c20,Energy-led shock,-8666.666666666668,-8666.666666666666
