@@ -1,0 +1,109 @@
+// Create each measure separately in Power BI Desktop, using exactly these table names.
+// Risk metrics are NON-additive: return BLANK across multiple models/confidence/run contexts.
+
+VaR EUR =
+IF(
+    HASONEVALUE('Run'[RunId]) && HASONEVALUE('Risk'[Model]) && HASONEVALUE('Risk'[Confidence]),
+    SELECTEDVALUE('Risk'[VaREUR])
+)
+
+Expected Shortfall EUR =
+IF(
+    HASONEVALUE('Run'[RunId]) && HASONEVALUE('Risk'[Model]) && HASONEVALUE('Risk'[Confidence]),
+    SELECTEDVALUE('Risk'[ESEUR])
+)
+
+VaR Ratio =
+DIVIDE([VaR EUR], SELECTEDVALUE('Run'[CapitalEUR]))
+
+ES Ratio =
+DIVIDE([Expected Shortfall EUR], SELECTEDVALUE('Run'[CapitalEUR]))
+
+ES Minus VaR EUR =
+IF(NOT ISBLANK([VaR EUR]), [Expected Shortfall EUR] - [VaR EUR])
+
+Forecasts =
+IF(
+    HASONEVALUE('Run'[RunId]) && HASONEVALUE('Risk'[Model]) && HASONEVALUE('Risk'[Confidence]),
+    SELECTEDVALUE('Risk'[Forecasts])
+)
+
+Exceptions =
+IF(
+    HASONEVALUE('Run'[RunId]) && HASONEVALUE('Risk'[Model]) && HASONEVALUE('Risk'[Confidence]),
+    SELECTEDVALUE('Risk'[Exceptions])
+)
+
+Exception Rate =
+DIVIDE([Exceptions], [Forecasts])
+
+Expected Exceptions =
+IF(NOT ISBLANK([Forecasts]), [Forecasts] * (1 - SELECTEDVALUE('Risk'[Confidence])))
+
+Kupiec P =
+IF(NOT ISBLANK([Forecasts]), SELECTEDVALUE('Risk'[KupiecP]))
+
+Christoffersen IND P =
+IF(NOT ISBLANK([Forecasts]), SELECTEDVALUE('Risk'[ChristoffersenIndP]))
+
+Christoffersen CC P =
+IF(NOT ISBLANK([Forecasts]), SELECTEDVALUE('Risk'[ChristoffersenCCP]))
+
+CC Test Outcome =
+VAR P = [Christoffersen CC P]
+RETURN
+    IF(ISBLANK(P), BLANK(), IF(P < 0.05, "Reject at 5%", "Not rejected at 5%"))
+
+VaR Difference vs Normal EUR =
+VAR BaseVaR =
+    CALCULATE(
+        [VaR EUR],
+        REMOVEFILTERS('Risk'[Model]),
+        'Risk'[Model] = "Parametric normal"
+    )
+RETURN
+    IF(NOT ISBLANK([VaR EUR]) && NOT ISBLANK(BaseVaR), [VaR EUR] - BaseVaR)
+
+Python Stress PnL EUR =
+IF(HASONEVALUE('Run'[RunId]) && HASONEVALUE('Stress'[Scenario]), SELECTEDVALUE('Stress'[PythonPnLEUR]))
+
+Cpp Stress PnL EUR =
+IF(HASONEVALUE('Run'[RunId]) && HASONEVALUE('Stress'[Scenario]), SELECTEDVALUE('Stress'[CppPnLEUR]))
+
+Stress Parity Difference EUR =
+IF(NOT ISBLANK([Python Stress PnL EUR]) && NOT ISBLANK([Cpp Stress PnL EUR]),
+    [Cpp Stress PnL EUR] - [Python Stress PnL EUR])
+
+Annualized Arithmetic Return =
+IF(HASONEVALUE('Run'[RunId]) && HASONEVALUE('Portfolio'[Portfolio]),
+    SELECTEDVALUE('Portfolio'[AnnualizedArithmeticReturn]))
+
+Annualized Volatility =
+IF(HASONEVALUE('Run'[RunId]) && HASONEVALUE('Portfolio'[Portfolio]),
+    SELECTEDVALUE('Portfolio'[AnnualizedVolatility]))
+
+Weight =
+IF(HASONEVALUE('Run'[RunId]) && HASONEVALUE('Weight'[Portfolio]), SUM('Weight'[Weight]))
+
+Candidate Instruments =
+IF(HASONEVALUE('Run'[RunId]), DISTINCTCOUNT('Coverage'[AssetId]))
+
+Schema Validated Instruments =
+IF(HASONEVALUE('Run'[RunId]),
+    CALCULATE(DISTINCTCOUNT('Coverage'[AssetId]), 'Coverage'[Status] = "schema_validated"))
+
+Research Instruments =
+IF(HASONEVALUE('Run'[RunId]),
+    CALCULATE(DISTINCTCOUNT('Coverage'[AssetId]), 'Coverage'[InResearchPanel] = 1))
+
+Provider Rows =
+IF(HASONEVALUE('Run'[RunId]), SUM('Coverage'[ProviderRows]))
+
+Known Closure Rows =
+IF(HASONEVALUE('Run'[RunId]), SUM('Coverage'[KnownClosureRows]))
+
+Eligible Return Rows =
+SELECTEDVALUE('Run'[EligibleReturnRows])
+
+Excluded Candidate Pairs =
+SELECTEDVALUE('Run'[ExcludedCandidatePairs])
