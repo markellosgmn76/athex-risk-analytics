@@ -1,15 +1,19 @@
 # Development roadmap
 
-Status: initial development; no verified market data or validated risk results yet.
+Status: foundation branch under development. The candidate universe is not a verified historical constituent list. No verified live market dataset or calibrated risk results are included.
 
-- [ ] Verify data sources, ticker history, corporate actions and redistribution rights.
-- [ ] Implement ingestion, validation and PostgreSQL ETL.
-- [ ] Implement returns, volatility, historical and parametric VaR and Expected Shortfall.
-- [ ] Implement Monte Carlo and GARCH forecasts.
-- [ ] Implement historical and hypothetical stress tests.
-- [ ] Implement rolling out-of-sample Kupiec and Christoffersen backtests.
-- [ ] Implement long-only Markowitz optimization.
-- [ ] Build Power BI reports and DAX measures.
-- [ ] Add research notebooks, unit tests and continuous integration.
+- [x] Establish candidate universe: 15 equities and one benchmark.
+- [x] Identify the first provider mapping and implement daily snapshot validation and provenance.
+- [ ] Obtain live provider snapshots, verify listing identities, corporate actions, calendar coverage and usage rights.
+- [ ] Implement PostgreSQL ingestion and reproducible ETL.
+- [x] Write initial OCaml return and position P&L functions; compile/test verification remains pending.
+- [x] Write initial C++ deterministic scenario kernel and native checks.
+- [ ] Implement OCaml descriptive statistics, volatility, historical VaR, Expected Shortfall and backtests.
+- [ ] Implement C++ parametric VaR, correlated Monte Carlo, scenario batches and profile performance.
+- [ ] Implement Python GARCH and long-only Markowitz reference optimization.
+- [ ] Implement independent cross-language comparisons and rolling out-of-sample forecast validation.
+- [ ] Integrate native engines (OCaml CLI and C++ bindings), backend and a simple web UI.
+- [ ] Build research notebooks and Power BI reports/DAX measures.
+- [ ] Verify automated tests and CI across languages, document limitations and package the application.
 
-Market risk is the primary scope; credit default modelling is outside this repository.
+Market risk is the primary scope. Credit default modelling is outside this repository.
