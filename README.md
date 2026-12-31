@@ -17,7 +17,7 @@ A personal, educational portfolio project exploring how historical market data f
 
 The standalone demo needs **no server, package installation, API key or internet connection** to display the embedded published aggregate results. External source/documentation links need internet access. Changing the nominal scales existing EUR estimates; it does not fit new models or download fresh data.
 
-[Separate methodology HTML](ui/methodology.html) · [Research results](reports/research_comparison_2026-12-27.md) · [Data quality audit](reports/data_quality_findings_2026-12-27.md) · [Automated checks](https://github.com/markellosgmn76/athex-risk-analytics/actions)
+[Quantitative Formula Handbook (Greek / English terminology)](docs/ATHEX_Quantitative_Formula_Handbook.html) · [Separate methodology HTML](ui/methodology.html) · [Research results](reports/research_comparison_2026-12-27.md) · [Data quality audit](reports/data_quality_findings_2026-12-27.md) · [Automated checks](https://github.com/markellosgmn76/athex-risk-analytics/actions)
 
 ## What the project does
 
