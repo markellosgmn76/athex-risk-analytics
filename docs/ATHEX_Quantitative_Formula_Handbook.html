@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATHEX Risk Analytics | Quantitative Formula Handbook</title>
+<style>
+:root{color-scheme:light;--ink:#172c3e;--muted:#526577;--paper:#f5f7fa;--card:#fff;--line:#dce4eb;--nav:#10263b;--accent:#007d78;--soft:#e6f4f2;--warning:#8c5711;--warning-bg:#fff4db;--code:#233c50}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#006e70;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#00484b}button,input{font:inherit}button{cursor:pointer}header{background:var(--nav);color:white;padding:36px 5vw 42px;border-bottom:5px solid #23b0a5}header .brand{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:#b5dbe0;font-weight:700}header h1{font-size:clamp(2rem,4.7vw,3.8rem);line-height:1.12;letter-spacing:-.04em;margin:12px 0 14px;max-width:950px}header p{max-width:790px;color:#d4e4ee;margin:0}header a{color:#b4eee6}.meta{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px;font-size:.81rem;color:#c7dce5}.shell{max-width:1440px;margin:auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;padding:30px 4vw 60px}aside{align-self:start;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow:auto;padding:5px 4px 12px}.eyebrow{font-size:.74rem;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);font-weight:750;margin:0 0 8px}aside nav{display:grid;gap:2px;margin:12px 0 24px}aside nav a{font-size:.87rem;font-weight:600;line-height:1.4;padding:8px 10px;color:var(--ink);text-decoration:none;border-left:2px solid transparent;border-radius:4px}aside nav a:hover,aside nav a:focus-visible{background:var(--soft);border-color:var(--accent);color:var(--accent)}.search{display:flex;flex-direction:column;gap:5px}input{width:100%;border:1px solid #bccbd4;background:#fff;border-radius:6px;padding:9px;color:var(--ink)}button{border:1px solid #b5c7d1;border-radius:6px;background:white;color:var(--ink);padding:9px 13px;font-weight:650}button:hover{background:var(--soft)}.small{font-size:.83rem;color:var(--muted)}main{min-width:0}section{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:clamp(18px,3vw,34px);margin-bottom:20px;box-shadow:0 2px 6px #17314b06}section h2{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.25;letter-spacing:-.025em;margin:8px 0 14px}h3{font-size:1.13rem;margin:26px 0 8px}h4{margin:18px 0 5px}p{margin:10px 0}ul,ol{padding-left:23px;margin:9px 0}li{margin:4px 0}code{font: .85em ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--code);background:#eef3f6;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}pre{background:#142c40;color:#eff8ff;border-radius:7px;overflow:auto;padding:14px;font-size:.85rem;line-height:1.55}pre code{color:inherit;background:none;padding:0;white-space:pre}.formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:clamp(1.07rem,2.1vw,1.35rem);line-height:1.95;padding:12px 16px;margin:12px 0;background:#f0f7f8;border-left:4px solid var(--accent);border-radius:0 6px 6px 0;overflow-x:auto;overflow-wrap:anywhere;color:#122f40}.formula sub,.formula sup{font-size:.7em}.formula math{font-size:1em}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .2ch}.frac>span:first-child{border-bottom:1px solid;padding:0 .25em .08em}.frac>span:last-child{padding:.1em .25em 0}.note,.example,.limit{margin:16px 0;padding:12px 15px;border-radius:7px}.note{background:#edf3f9;border:1px solid #d5e4ef}.example{background:#e8f5f1;border:1px solid #cce5db}.limit{background:var(--warning-bg);border:1px solid #f0dfb8;color:#64420f}.note strong:first-child,.example strong:first-child,.limit strong:first-child{display:block;font-size:.83rem;letter-spacing:.035em;text-transform:uppercase;margin-bottom:4px}.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:5px;color:#00665f;background:var(--soft);letter-spacing:.02em;vertical-align:middle}.tag.future{color:#81540e;background:var(--warning-bg)}.tag.ref{color:#425a70;background:#eaf0f6}.table-wrap{overflow:auto;margin:15px 0;border:1px solid var(--line);border-radius:8px}table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:410px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf0f5;font-weight:700;color:#254760}tr:last-child td{border-bottom:0}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child{font-weight:600}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.metric{border:1px solid var(--line);background:#fbfdff;border-radius:8px;padding:12px}.metric b{display:block;font-size:1.65rem;line-height:1.3;color:#0b6266;font-variant-numeric:tabular-nums}.metric span{display:block;font-size:.78rem;color:var(--muted)}.source{font-size:.83rem;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);margin-top:22px}.source a{overflow-wrap:anywhere}.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.calc label{font-size:.84rem;font-weight:650;display:block}.calc label input,.calc label select{display:block;margin-top:4px}.calc select{width:100%;font:inherit;background:#fff;border:1px solid #bccbd4;border-radius:6px;color:var(--ink);padding:9px}.calc-output{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.check{padding:10px 0;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--accent);font-weight:700}details{margin:10px 0 0}footer{color:var(--muted);font-size:.83rem;padding:0 4vw 35px;max-width:1440px;margin:auto}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:18px 4vw 40px;gap:10px}aside{position:static;max-height:none;overflow:visible}aside nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}aside nav a{padding:7px 5px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.calc{grid-template-columns:1fr}.calc-output{grid-template-columns:1fr}section{padding:16px}header{padding:27px 5vw}.metric b{font-size:1.3rem}}
+@media print{body{background:white;color:#111;font-size:10.5pt}header{background:white;color:#111;border-bottom:2px solid #333;padding:0 0 12px}header p,header .meta,header .brand{color:#333}header a{color:#111}.shell{display:block;padding:0;max-width:none}aside,button,.calc{display:none!important}section{box-shadow:none;border:0;padding:12px 0;margin:0;break-inside:auto}h2,h3{break-after:avoid}.formula,.example,.note,.limit,table{break-inside:avoid}a{color:#111}footer{padding:0}section[hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">ATHEX Risk Analytics · Quantitative research</div>
+<h1>Quantitative Formula Handbook</h1>
+<p>Μαθηματικές και χρηματοοικονομικές εξισώσεις, με ερμηνεία από το μηδέν έως την αξιολόγηση μοντέλων κινδύνου, παραδείγματα σε ευρώ και αντιστοίχιση με τον πραγματικό κώδικα.</p>
+<div class="meta"><span>Market Risk · Financial Mathematics · Statistics</span><span>Greek explanations / English terminology</span><span>Research snapshot: 27 Dec 2026</span><a href="https://github.com/markellosgmn76/athex-risk-analytics">GitHub repository</a></div>
+</header>
+<div class="shell">
+<aside>
+<p class="eyebrow">Contents / Περιεχόμενα</p>
+<div class="search"><label for="search" class="small">Αναζήτηση εννοιών ή εξισώσεων</label><input id="search" type="search" placeholder="π.χ. Kupiec, GARCH, VaR"><div id="search-status" class="small" role="status" aria-live="polite"></div></div>
+<nav aria-label="Περιεχόμενα">
+<a href="#scope">Πεδίο και συμβολισμός</a>
+<a href="#data">Data quality</a>
+<a href="#returns">Returns &amp; P&amp;L</a>
+<a href="#statistics">Statistics &amp; volatility</a>
+<a href="#portfolio">Portfolio mathematics</a>
+<a href="#historical">Historical VaR &amp; ES</a>
+<a href="#normal">Parametric VaR &amp; ES</a>
+<a href="#simulation">Monte Carlo simulation</a>
+<a href="#garch">GARCH(1,1)</a>
+<a href="#validation">Rolling forecasts &amp; Kupiec</a>
+<a href="#christoffersen">Christoffersen tests</a>
+<a href="#stress">Stress testing</a>
+<a href="#optimization">Markowitz optimization</a>
+<a href="#reporting">DAX &amp; reporting</a>
+<a href="#results">Published results</a>
+<a href="#extensions">Supplementary formulas</a>
+<a href="#practice">Exercises &amp; references</a>
+</nav>
+<button id="print" type="button">Εκτύπωση / Save as PDF</button>
+<p class="small">Αυτόνομο HTML • λειτουργεί και χωρίς internet. Οι σύνδεσμοι GitHub απαιτούν σύνδεση.</p>
+</aside>
+<main id="content">
+<section id="scope">
+<span class="tag ref">Scope &amp; notation</span>
+<h2>Πώς να χρησιμοποιήσεις τον οδηγό</h2>
+<p>Ο οδηγός καλύπτει τις ποσοτικές εξισώσεις του υπάρχοντος research engine και διακρίνει τις συμπληρωματικές έννοιες που δεν υλοποιούνται ακόμη. Ο κώδικας εξετάστηκε στο υπάρχον repository (αρχικό tree <code>a7943cadadb7b1aa2519b6347e9e0c3e716e806a</code>), ενώ τα πραγματικά συγκεντρωτικά αποτελέσματα προέρχονται από το δημοσιευμένο report της 27/12/2026.</p>
+<div class="metrics"><div class="metric"><b>9</b><span>Research equities</span></div><div class="metric"><b>2.711</b><span>Aligned returns</span></div><div class="metric"><b>€100.000</b><span>Hypothetical nominal exposure</span></div></div>
+<div class="note"><strong>Κανόνας προσήμου / Sign convention</strong> Κέρδος: θετικό P&amp;L. Ζημία: θετικό loss όταν η απόδοση είναι αρνητική. Όλες οι αποδόσεις στους τύπους είναι δεκαδικοί αριθμοί (1% = 0,01), εκτός από το εσωτερικό GARCH σε ποσοστιαίες μονάδες.</div>
+<div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Meaning / μονάδα</th></tr></thead><tbody>
+<tr><td>P<sub>i,t</sub></td><td>Adjusted close του asset i στην ημερομηνία t (EUR ανά μετοχή, όπως προσαρμόζεται από τον πάροχο).</td></tr>
+<tr><td>R<sub>i,t</sub>, R<sub>p,t</sub></td><td>Απλή απόδοση asset / portfolio (decimal).</td></tr>
+<tr><td>L<sub>t</sub></td><td>Loss ratio = −R<sub>p,t</sub>. Μπορεί να είναι αρνητικό σε κερδοφόρα παρατήρηση.</td></tr>
+<tr><td>V, E<sub>i</sub>, w<sub>i</sub></td><td>Ονομαστική αξία (EUR), έκθεση asset (EUR), βάρος χωρίς μονάδα.</td></tr>
+<tr><td>c, p</td><td>Confidence level c, πιθανότητα υπέρβασης p = 1−c.</td></tr>
+<tr><td>n, d, N</td><td>Πλήθος παρατηρήσεων, πλήθος assets, πλήθος προσομοιώσεων.</td></tr>
+<tr><td>μ, σ, Σ</td><td>Μέση απόδοση, τυπική απόκλιση, πίνακας covariance.</td></tr>
+<tr><td>Φ, φ, z<sub>c</sub></td><td>CDF και density της standard normal· z<sub>c</sub> = Φ⁻¹(c).</td></tr>
+<tr><td>ω, α, β, h<sub>t</sub></td><td>GARCH parameters και conditional variance. Το α εδώ δεν είναι επίπεδο εμπιστοσύνης.</td></tr>
+</tbody></table></div>
+<p class="limit"><strong>Research only</strong> Δεν είναι επενδυτική σύσταση, live market feed, πιστοποιημένο risk engine ή υπολογισμός εποπτικού κεφαλαίου. Όλα τα μικρά λυμένα παραδείγματα είναι υποθετικά. Τα δημοσιευμένα αποτελέσματα διακρίνονται ρητά.</p>
+</section>
+<section id="data">
+<span class="tag">Implemented · data pipeline</span>
+<h2>Data quality &amp; aligned observations</h2>
+<p>Για αξιόπιστες αποδόσεις χρειαζόμαστε ίδια ημερομηνία και σωστή τιμή για κάθε μετοχή. Η Python χρησιμοποιεί τα adjusted closes, ελέγχει τα SHA-256 των τοπικών snapshots και δημιουργεί panel χωρίς συμπλήρωση χαμένων τιμών.</p>
+<div class="formula">Valid<sub>t</sub> = Complete<sub>t</sub> ∧ (∀i: Volume<sub>i,t</sub> &gt; 0) ∧ ¬KnownClosure<sub>t</sub></div>
+<div class="formula">Eligible<sub>t</sub> = Valid<sub>t</sub> ∧ Valid<sub>t−1</sub> ∧ (1 ≤ Δcalendar days ≤ 7)</div>
+<p>Το t−1 εδώ είναι η προηγούμενη ημερομηνία στην ένωση των ημερομηνιών του παρόχου. Τα ζεύγη γύρω από χαμένη/απορριφθείσα παρατήρηση δεν γεφυρώνονται.</p>
+<div class="formula">Excluded pairs = (Provider union dates − 1) − Eligible return rows</div>
+<div class="example"><strong>Published audit · 27 Dec 2026</strong> 2.730 ημερομηνίες, 2.711 επιλέξιμες αποδόσεις → 2.730−1−2.711 = 18 αποκλεισμένα ζεύγη. Καταγράφονται επίσης 8 απόλυτες μεμονωμένες κινήσεις άνω του 25% χωρίς αυθαίρετο clipping.</div>
+<div class="limit"><strong>Assumptions &amp; limitations</strong> Θετικός όγκος δεν αποδεικνύει επίσημη συνεδρίαση, ενώ οι ημερομηνίες και οι εταιρικές πράξεις δεν έχουν συμφωνηθεί πλήρως με ανεξάρτητη ημερήσια πηγή. Το αποτέλεσμα είναι proxy για επόμενη συνεδρίαση, όχι εγγυημένο ημερολόγιο ATHEX. Η επιλογή σημερινών εισηγμένων εισάγει survivorship bias.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/research_panel.py">research_panel.py</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/reports/data_quality_findings_2026-12-27.md">data quality findings</a>.</p>
+</section>
+<section id="returns">
+<span class="tag">Implemented · Python &amp; OCaml</span>
+<h2>Returns, valuation &amp; Profit and Loss (P&amp;L)</h2>
+<h3>Simple return – απλή απόδοση</h3>
+<div class="formula">R<sub>i,t</sub> = <span class="frac"><span>P<sub>i,t</sub> − P<sub>i,t−1</sub></span><span>P<sub>i,t−1</sub></span></span> = P<sub>i,t</sub> / P<sub>i,t−1</sub> − 1</div>
+<p>Δείχνει τη σχετική αλλαγή της αξίας. Θέλουμε θετικές και χρονολογικά ταξινομημένες τιμές. Στο panel χρησιμοποιούνται adjusted closes για αποδόσεις, όχι για λογιστική αποτίμηση πραγματικών τεμαχίων.</p>
+<div class="example"><strong>Worked example · hypothetical</strong> Τιμή €10 → €9,50: R = (9,50−10)/10 = −0,05 = −5%. Αν V=€100.000 και το σύνολο έχει την ίδια απόδοση, υποθετικό P&amp;L = €100.000×(−0,05)=−€5.000.</div>
+<h3>Logarithmic return – λογαριθμική απόδοση</h3>
+<div class="formula">r<sub>t</sub> = ln(P<sub>t</sub>/P<sub>t−1</sub>) = ln(P<sub>t</sub>) − ln(P<sub>t−1</sub>) = ln(1+R<sub>t</sub>)</div>
+<div class="formula">R<sub>t</sub> = e<sup>r<sub>t</sub></sup> − 1;&nbsp; ∑<sub>t=1</sub><sup>T</sup> r<sub>t</sub> = ln(P<sub>T</sub>/P<sub>0</sub>)</div>
+<p>Στο ίδιο παράδειγμα ln(0,95) ≈ −0,05129. Οι log returns αθροίζονται στον χρόνο. Το OCaml τις υπολογίζει, αλλά το κύριο risk panel χρησιμοποιεί simple returns.</p>
+<h3>Position P&amp;L και έκθεση</h3>
+<div class="formula">E<sub>i</sub> = q<sub>i</sub>P<sub>i,0</sub>;&nbsp; ΔV<sub>i</sub> = q<sub>i</sub>(P<sub>i,1</sub> − P<sub>i,0</sub>) = E<sub>i</sub>R<sub>i</sub></div>
+<p>q = αριθμός τεμαχίων, σταθερός κατά την περίοδο. Για πραγματικές θέσεις η αποτίμηση χρειάζεται actual prices και συνεπή χειρισμό εταιρικών πράξεων. Το OCaml υπολογίζει P&amp;L με σταθερό μη αρνητικό quantity, χωρίς κόστη/μερίσματα.</p>
+<pre><code>return values.pct_change(fill_method=None).iloc[1:]
+# OCaml: quantity *. (final_price -. initial_price)</code></pre>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/returns.py">returns.py</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/ocaml/financial_math.ml">financial_math.ml</a>.</p>
+</section>
+<section id="statistics">
+<span class="tag">Implemented · statistical estimators</span>
+<h2>Statistics, standard deviation &amp; annualization</h2>
+<h3>Arithmetic mean – μέση ημερήσια απόδοση</h3>
+<div class="formula">μ̂ = <span class="frac"><span>1</span><span>n</span></span> ∑<sub>t=1</sub><sup>n</sup> R<sub>t</sub></div>
+<p>Δίνει μια εκτίμηση της αναμενόμενης απόδοσης, όχι υπόσχεση για το μέλλον. Η προσδοκία ενός τυχαίου μεγέθους είναι ο θεωρητικός μέσος E[R].</p>
+<h3>Sample variance &amp; standard deviation – διακύμανση και μεταβλητότητα</h3>
+<div class="formula">s² = <span class="frac"><span>∑<sub>t=1</sub><sup>n</sup>(R<sub>t</sub>−μ̂)²</span><span>n−1</span></span>;&nbsp; s = √s²</div>
+<p>Η διακύμανση έχει τετραγωνικές μονάδες απόδοσης, ενώ η σ τις αρχικές. Το <code>ddof=1</code> δίνει τη δειγματική διακύμανση (με διόρθωση Bessel). Η GARCH αρχικοποιεί τη διακύμανση με <code>x.var()</code> και παρονομαστή n· η διαφορά είναι συνειδητή στον κώδικα.</p>
+<div class="example"><strong>Worked example · hypothetical</strong> R = [+1%, −2%, +3%]. Μ = 0,6667%. s² ≈ 0,00063333, s ≈ 2,5166%. Η τυπική απόκλιση μετρά διασπορά, όχι αποκλειστικά αρνητικό κίνδυνο.</div>
+<h3>Annualized arithmetic return &amp; volatility</h3>
+<div class="formula">μ<sub>annual,arith</sub> = 252 μ̂;&nbsp; σ<sub>annual</sub> = √252 · s</div>
+<div class="example"><strong>Hypothetical</strong> Μέση ημερήσια απόδοση 0,04%, ημερήσια σ=1% → annualized arithmetic return 10,08%, annualized volatility 15,87%.</div>
+<div class="limit"><strong>Interpretation</strong> 252 είναι σύμβαση και όχι επιβεβαιωμένος ετήσιος αριθμός συνεδριάσεων. Η αναγωγή √T στηρίζεται σε μη συσχετισμένες, ομοσκεδαστικές αυξήσεις. Η αριθμητική ετήσια απόδοση δεν είναι CAGR και δεν εγγυάται πραγματοποιημένο κέρδος.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>normal_risk()</code>, <code>portfolio_stats()</code>.</p>
+</section>
+<section id="portfolio">
+<span class="tag">Implemented · fixed weights</span>
+<h2>Portfolio mathematics – βάρη, covariance και risk</h2>
+<div class="formula">w<sub>i</sub> = E<sub>i</sub>/V;&nbsp; ∑<sub>i=1</sub><sup>d</sup>w<sub>i</sub> = 1;&nbsp; V = ∑<sub>i=1</sub><sup>d</sup>E<sub>i</sub></div>
+<div class="formula">R<sub>p,t</sub> = ∑<sub>i=1</sub><sup>d</sup>w<sub>i</sub>R<sub>i,t</sub> = wᵀR<sub>t</sub>;&nbsp; μ<sub>p</sub> = wᵀμ</div>
+<div class="formula">P&amp;L<sub>t</sub> = V · R<sub>p,t</sub>;&nbsp; L<sub>t</sub> = −R<sub>p,t</sub>;&nbsp; Loss<sub>EUR,t</sub> = V · L<sub>t</sub></div>
+<p>Στο project κάθε μία από 9 μετοχές έχει αρχικά w=1/9. Η καθημερινή χρήση σταθερών βαρών υποθέτει ανακατανομή χωρίς κόστη και η μέτρηση σε ευρώ χρησιμοποιεί σταθερό υποθετικό nominal V=€100.000, όχι ιστορικό λογαριασμό με μεταβαλλόμενο NAV.</p>
+<h3>Covariance matrix – συνδιακύμανση</h3>
+<div class="formula">Σ<sub>ij</sub> = <span class="frac"><span>∑<sub>t=1</sub><sup>n</sup>(R<sub>i,t</sub>−μ̂<sub>i</sub>)(R<sub>j,t</sub>−μ̂<sub>j</sub>)</span><span>n−1</span></span></div>
+<div class="formula">σ<sub>p</sub>² = wᵀΣw = ∑<sub>i=1</sub><sup>d</sup>∑<sub>j=1</sub><sup>d</sup>w<sub>i</sub>w<sub>j</sub>Σ<sub>ij</sub>;&nbsp; σ<sub>p</sub> = √(wᵀΣw)</div>
+<h3>Correlation coefficient – συντελεστής συσχέτισης</h3>
+<div class="formula">ρ<sub>ij</sub> = Σ<sub>ij</sub>/(σ<sub>i</sub>σ<sub>j</sub>),&nbsp; −1 ≤ ρ<sub>ij</sub> ≤ 1</div>
+<p>Η συσχέτιση εξηγεί τη διασπορά κινδύνου, όταν οι σ είναι μη μηδενικές. Δεν εξάγεται ως ξεχωριστό metric στο τρέχον report. Η covariance χρησιμοποιείται στην ελαχιστοποίηση διακύμανσης.</p>
+<div class="formula">Two assets: σ<sub>p</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub>ρ<sub>AB</sub></div>
+<div class="example"><strong>Worked example · hypothetical</strong> A και B με βάρη 50%/50%, σ<sub>A</sub>=σ<sub>B</sub>=2%, ρ=0,25: σ<sub>p</sub>²=0,00025 → σ<sub>p</sub>≈1,581%. Η συσχέτιση μικρότερη του 1 μειώνει τον κίνδυνο έναντι πλήρους θετικής συσχέτισης, με τα υπόλοιπα σταθερά.</div>
+<pre><code>weights = np.full(x.shape[1], 1 / x.shape[1])
+portfolio = x @ weights
+covariance = np.cov(train, rowvar=False, ddof=1)</code></pre>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/research_report.py">research_report.py</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a>.</p>
+</section>
+<section id="historical">
+<span class="tag">Implemented · historical risk</span>
+<h2>Historical Value at Risk &amp; Expected Shortfall</h2>
+<p>Value at Risk (VaR) στο επίπεδο c είναι ένα ποσοστημόριο της κατανομής ζημιών, όχι μέγιστη δυνατή ζημία. Το Expected Shortfall (ES) μετρά τη μέση ζημία στο χειρότερο 1−c μέρος της κατανομής.</p>
+<div class="formula">VaR<sub>c</sub>(L) = inf{ℓ : F<sub>L</sub>(ℓ) ≥ c}</div>
+<div class="formula">ES<sub>c</sub>(L) = <span class="frac"><span>1</span><span>1−c</span></span> ∫<sub>c</sub><sup>1</sup> VaR<sub>u</sub>(L) du</div>
+<p>F<sub>L</sub>(ℓ)=Pr(L≤ℓ). Για συνεχή κατανομή με κατάλληλη ουρά, ES = E[L | L&gt;VaR<sub>c</sub>]. Στα διακριτά ιστορικά δεδομένα η απλή conditional average μπορεί να είναι λάθος όταν υπάρχουν ισοπαλίες ή κλασματική ουρά — γι' αυτό χρησιμοποιούμε το κλασματικό tail.</p>
+<h3>Empirical quantile – πραγματική υλοποίηση</h3>
+<div class="formula">Sorted losses: ℓ<sub>(1)</sub> ≤ ℓ<sub>(2)</sub> ≤ … ≤ ℓ<sub>(n)</sub></div>
+<div class="formula">Historical VaR<sub>c</sub> = ℓ<sub>(⌈cn⌉)</sub></div>
+<div class="formula">m = n(1−c),&nbsp; k = ⌊m⌋,&nbsp; f = m−k</div>
+<div class="formula">Historical ES<sub>c</sub> = <span class="frac"><span>∑<sub>j=0</sub><sup>k−1</sup>ℓ<sub>(n−j)</sub> + fℓ<sub>(n−k)</sub></span><span>m</span></span></div>
+<p>Αν f=0, παραλείπουμε τον κλασματικό όρο. Αν η ουρά είναι μικρότερη της μίας παρατήρησης, ES ισούται με τη μεγαλύτερη ζημία. Τα rank και tail στρογγυλοποιούνται κοντά σε ακέραια όρια για floating-point σταθερότητα. Python και OCaml εφαρμόζουν την παραπάνω σύμβαση.</p>
+<div class="example"><strong>Worked example · hypothetical</strong> Δέκα ταξινομημένες ζημίες σε %: −2, −1, −0,5, 0, 0,2, 0,4, 0,7, 1, 2, 4. Για c=85%: rank=⌈8,5⌉=9 → VaR=2%. m=1,5, k=1, f=0,5 → ES=(4+0,5×2)/1,5=3,333%. Σε €250.000: VaR €5.000, ES €8.333,33.</div>
+<div class="note"><strong>Για το πραγματικό παράθυρο 250 παρατηρήσεων</strong> Στο 99% έχουμε rank ⌈247,5⌉=248 και tail 2,5: τις δύο χειρότερες ζημίες + μισή από την τρίτη χειρότερη. Στο 95% m=12,5. Τα υψηλά confidence levels έχουν μικρό effective tail sample.</div>
+<div class="formula">VaR<sub>EUR,c</sub> = V·VaR<sub>c</sub>;&nbsp; ES<sub>EUR,c</sub> = V·ES<sub>c</sub></div>
+<div class="limit"><strong>Assumptions &amp; limitations</strong> Η πρόσφατη εμπειρική κατανομή πρέπει να είναι σχετική με την επόμενη παρατήρηση. Το VaR δεν δείχνει πόσο βαριές είναι οι απώλειες πέρα από το όριο. Το ES είναι ιδιαίτερα ευαίσθητο στη μικρή ουρά, outliers, επιλογή παραθύρου και regime changes.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>historical()</code> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/ocaml/risk_statistics.ml">risk_statistics.ml</a>.</p>
+</section>
+<section id="normal">
+<span class="tag">Implemented · normal distribution</span>
+<h2>Parametric VaR &amp; ES – variance-covariance method</h2>
+<p>Αν η απλή απόδοση του χαρτοφυλακίου ακολουθεί κανονική κατανομή με μέση μ και τυπική απόκλιση σ, τότε η ζημία −R ακολουθεί κανονική κατανομή με μέση −μ και την ίδια σ.</p>
+<div class="formula">R<sub>p</sub> ∼ N(μ, σ²),&nbsp; L = −R<sub>p</sub> ∼ N(−μ, σ²)</div>
+<div class="formula">φ(z) = (1/√(2π)) e<sup>−z²/2</sup>;&nbsp; Φ(z) = ∫<sub>−∞</sub><sup>z</sup> φ(u)du;&nbsp; z<sub>c</sub>=Φ⁻¹(c)</div>
+<div class="formula">VaR<sub>c</sub> = −μ + σz<sub>c</sub></div>
+<div class="formula">ES<sub>c</sub> = −μ + σ · <span class="frac"><span>φ(z<sub>c</sub>)</span><span>1−c</span></span></div>
+<p>Στο 95% z=1,64485 και στο 99% z=2,32635. Πολλαπλασιάζουμε με V για EUR. Το <code>norm.ppf()</code> υπολογίζει z, το <code>norm.pdf()</code> υπολογίζει φ. Το project δεν μηδενίζει αυθαίρετα ενδεχόμενο αρνητικό VaR ή ES.</p>
+<div class="example"><strong>Worked example · hypothetical</strong> V=€250.000, μ=0, σ=1%. Στο 95%: VaR≈€4.112,13, ES≈€5.156,78. Στο 99%: VaR≈€5.815,87, ES≈€6.663,04. Το 99% δεν σημαίνει ότι χάνουμε αυτό το ποσό στο 99% των ημερών, αλλά ότι υπερβαίνεται περίπου στο 1% υπό το μοντέλο.</div>
+<h3>Interactive calculator · hypothetical inputs</h3>
+<div class="calc">
+<label>Portfolio value (EUR)<input id="capital" type="number" min="1" max="1000000000" step="any" value="250000"></label>
+<label>Daily mean (%)<input id="mean" type="number" min="-100" max="100" step="0.01" value="0"></label>
+<label>Daily volatility (%)<input id="vol" type="number" min="0" max="100" step="0.1" value="1"></label>
+<label>Confidence<select id="conf"><option value="0.95">95%</option><option value="0.99">99%</option></select></label>
+</div>
+<p id="calc-error" class="small" role="status"></p>
+<div class="calc-output" aria-live="polite"><div class="metric"><span>Parametric VaR</span><b id="var-output">€4.112,13</b></div><div class="metric"><span>Expected Shortfall</span><b id="es-output">€5.156,78</b></div></div>
+<div class="limit"><strong>Limitations</strong> Σταθερή πρόσφατη μ, σ και κανονική κατανομή. Οι πραγματικές χρηματιστηριακές αποδόσεις μπορεί να έχουν ασυμμετρία, βαριές ουρές και volatility clustering. Η κανονική απλή απόδοση έχει θεωρητική πιθανότητα κάτω του −100%· είναι προσέγγιση, όχι bounded price model.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>normal_risk()</code>.</p>
+</section>
+<section id="simulation">
+<span class="tag">Implemented · C++ univariate Monte Carlo</span>
+<h2>Monte Carlo simulation</h2>
+<p>Παράγουμε πολλές τυχαίες πιθανές αποδόσεις από ένα συγκεκριμένο μοντέλο. Στην παρούσα έκδοση η C++ προσομοιώνει την <em>ίδια</em> κανονική κατανομή μιας συνολικής portfolio return, όχι συσχετισμένες πορείες εννέα μετοχών.</p>
+<div class="formula">Z<sub>j</sub> ∼ N(0,1),&nbsp; R<sub>j</sub> = μ + σZ<sub>j</sub>,&nbsp; L<sub>j</sub> = −R<sub>j</sub>,&nbsp; j=1,…,N</div>
+<div class="formula">VaR<sup>MC</sup><sub>c</sub> = L<sub>(⌈cN⌉)</sub>;&nbsp; ES<sup>MC</sup><sub>c</sub> = FractionalTailMean(L,c)</div>
+<p>Χρησιμοποιούνται N=200.000 simulated draws και seed=42, από <code>std::mt19937_64</code> και <code>std::normal_distribution</code>. Ταξινομούμε τις ζημίες και εφαρμόζουμε την ίδια empirical tail μέθοδο.</p>
+<div class="formula">E[# tail draws] = N(1−c)</div>
+<div class="example"><strong>Worked example · hypothetical</strong> Για μ=0, σ=1%, Z=−2,5 → R=−2,5%, L=2,5%. Σε €100.000 η προσομοιωμένη ζημία είναι €2.500. Με 200.000 draws και 99% confidence υπάρχουν 2.000 effective tail draws.</div>
+<div class="note"><strong>Published comparison · 99%</strong> Normal analytic VaR €2.503,00 έναντι C++ Monte Carlo €2.512,04 (διαφορά περίπου €9,04). Η συμφωνία ελέγχει αριθμητική προσέγγιση του ίδιου μοντέλου, όχι ανεξάρτητη επικύρωση της αγοράς.</div>
+<div class="limit"><strong>Limitations</strong> Τυχαίο sampling error, normal-law assumption, χωρίς multivariate paths, χωρίς ανεξάρτητο MC backtest. Η επαναληψιμότητα seed εξαρτάται από την implementation της standard library. Δεν έχει τεκμηριωθεί speed-up.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/cpp/risk_cli.cpp">risk_cli.cpp</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/research_report.py">research_report.py</a>.</p>
+</section>
+<section id="garch">
+<span class="tag">Implemented · conditional volatility</span>
+<h2>Gaussian GARCH(1,1)</h2>
+<p>Η GARCH (Generalized Autoregressive Conditional Heteroskedasticity) επιτρέπει στη μεταβλητότητα να μεταβάλλεται με τον χρόνο. Μεγάλα shocks σήμερα μπορούν να αυξήσουν τον αυριανό εκτιμώμενο κίνδυνο.</p>
+<div class="formula">x<sub>t</sub> = 100R<sub>p,t</sub>;&nbsp; x<sub>t</sub> = μ + ε<sub>t</sub>;&nbsp; ε<sub>t</sub> = √h<sub>t</sub> Z<sub>t</sub>,&nbsp; Z<sub>t</sub> ∼ N(0,1)</div>
+<div class="formula">h<sub>t</sub> = ω + αε<sub>t−1</sub>² + βh<sub>t−1</sub></div>
+<div class="table-wrap"><table><thead><tr><th>Parameter</th><th>Interpretation</th></tr></thead><tbody><tr><td>ω (omega)</td><td>Θετική baseline variance σε %².</td></tr><tr><td>α (alpha)</td><td>Ευαισθησία στα νέα shocks: πόσο επηρεάζει το πρόσφατο τετραγωνικό residual.</td></tr><tr><td>β (beta)</td><td>Επίδραση της προηγούμενης conditional variance.</td></tr><tr><td>α+β</td><td>Persistence: όσο πιο κοντά στο 1, τόσο πιο αργά αποσβένονται οι shocks.</td></tr><tr><td>μ</td><td>Σταθερή μέση απόδοση σε percentage points.</td></tr></tbody></table></div>
+<h3>Gaussian Maximum Likelihood Estimation (MLE)</h3>
+<div class="formula">NLL(μ,ω,α,β) = ½∑<sub>t=1</sub><sup>n</sup>[ln(2πh<sub>t</sub>) + (x<sub>t</sub>−μ)²/h<sub>t</sub>]</div>
+<div class="formula">min NLL;&nbsp; ω ≥ 10<sup>−8</sup>,&nbsp; α ≥ 0,&nbsp; β ≥ 0,&nbsp; α+β ≤ 0,999</div>
+<p>Ο κώδικας αρχικοποιεί h<sub>1</sub> με τη διακύμανση των training percentage returns (παρονομαστής n), χρησιμοποιεί SLSQP και κάνει fit μόνο στο πρώτο 70% των παρατηρήσεων. Στο holdout κρατά τους συντελεστές σταθερούς και ενημερώνει h με πραγματοποιημένες προηγούμενες αποδόσεις.</p>
+<h3>Forecast &amp; GARCH-based VaR/ES</h3>
+<div class="formula">h<sub>t+1</sub> = ω + α(x<sub>t</sub>−μ)² + βh<sub>t</sub>;&nbsp; σ<sub>t+1</sub> = √h<sub>t+1</sub>/100</div>
+<div class="formula">VaR<sub>c,t+1</sub> = −μ/100 + σ<sub>t+1</sub>z<sub>c</sub></div>
+<div class="formula">ES<sub>c,t+1</sub> = −μ/100 + σ<sub>t+1</sub>φ(z<sub>c</sub>)/(1−c)</div>
+<div class="example"><strong>Worked example · hypothetical</strong> ω=0,10, α=0,10, β=0,85, h<sub>t</sub>=1, ε<sub>t</sub>=−2 percentage points → h<sub>t+1</sub>=0,10+0,10×4+0,85×1=1,35 %². Conditional volatility≈1,162% (decimal 0,01162).</div>
+<h3>Long-run variance – θεωρητική ερμηνεία</h3>
+<div class="formula">h̄ = ω/(1−α−β),&nbsp; if α+β &lt; 1</div>
+<p>Η εξίσωση προκύπτει από τη στασιμότητα της δεύτερης ροπής και E[Z²]=1. Το long-run variance δεν εξάγεται ως ξεχωριστό metric του report.</p>
+<div class="note"><strong>Published fitted parameters</strong> μ≈0,12958%, ω≈0,10934 %², α≈0,10704, β≈0,84792, α+β≈0,95495. Η υψηλή persistence είναι ιδιότητα της συγκεκριμένης εκτίμησης, όχι εγγύηση για μελλοντικά regimes.</div>
+<div class="limit"><strong>Limitations</strong> Gaussian innovations (όχι Student-t), σταθεροί συντελεστές στο holdout, GARCH(1,1) δεν μοντελοποιεί διαφορετικά το πρόσημο news shocks. Η ακολουθία retained observations δεν πιστοποιεί ισαπέχουσες πραγματικές συνεδριάσεις.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>garch_variance()</code>, <code>fit_garch()</code>, <code>garch_forecasts()</code>.</p>
+</section>
+<section id="validation">
+<span class="tag">Implemented · out-of-sample validation</span>
+<h2>Rolling forecasts &amp; Kupiec unconditional coverage</h2>
+<h3>Train / holdout split – avoid look-ahead bias</h3>
+<div class="formula">n<sub>train</sub> = ⌊0,70n⌋;&nbsp; n<sub>holdout</sub> = n−n<sub>train</sub></div>
+<div class="formula">VaR<sub>t</sub> = model(R<sub>t−250</sub>, … , R<sub>t−1</sub>)</div>
+<p>Το VaR για t υπολογίζεται πριν δούμε R<sub>t</sub>. Historical και normal χρησιμοποιούν rolling window 250. Η GARCH εκτιμά συντελεστές στην training περίοδο και ενημερώνει conditional variance αναδρομικά. Το training/holdout ήταν 1.897/814.</p>
+<pre><code>sample = returns[t - window : t]
+forecast = historical(-sample, confidence)[0]
+exception = -returns[t] &gt; forecast</code></pre>
+<h3>Exception indicator, expected exceptions &amp; exception rate</h3>
+<div class="formula">I<sub>t</sub> = 1{L<sub>t</sub> &gt; VaR<sub>t</sub>},&nbsp; x = ∑I<sub>t</sub>,&nbsp; p = 1−c,&nbsp; p̂ = x/n</div>
+<div class="formula">E[x] = np;&nbsp; Exception rate = x/n;&nbsp; Var(x) = np(1−p) (under independent Bernoulli hits)</div>
+<div class="example"><strong>Published example · historical model, 99%</strong> n=814, x=11, c=0,99 → αναμενόμενες υπερβάσεις 8,14 και πραγματικό exception rate 11/814≈1,35%. Δεν σημαίνει ότι περιμένουμε ακριβώς 8 υπερβάσεις. Η σύγκριση πρέπει να γίνει στατιστικά.</div>
+<h3>Kupiec likelihood-ratio test (UC)</h3>
+<p>H<sub>0</sub>: p̂ προέρχεται από μοντέλο με πραγματική πιθανότητα υπέρβασης p. H<sub>1</sub>: η πιθανότητα διαφέρει. Ελέγχει συχνότητα, όχι clustering.</p>
+<div class="formula">ℒ(q) = q<sup>x</sup>(1−q)<sup>n−x</sup></div>
+<div class="formula">ℓ(q) = x ln(q) + (n−x) ln(1−q)</div>
+<div class="formula">LR<sub>UC</sub> = −2 ln[ℒ(p)/ℒ(p̂)] = 2[ℓ(p̂)−ℓ(p)]</div>
+<div class="formula">LR<sub>UC</sub> ≍ χ²<sub>1</sub> under H<sub>0</sub>;&nbsp; p-value = Pr(χ²<sub>1</sub> ≥ LR<sub>UC</sub>)</div>
+<p>Η κατανομή χ² είναι ασυμπτωτική. Χρησιμοποιούμε log likelihood για να αποφύγουμε αριθμητικό underflow, με 0·ln(0)=0 και τις σωστές οριακές περιπτώσεις. Η συνάρτηση <code>chi2.sf()</code> υπολογίζει την άνω ουρά. Στο 5%, κρίσιμη τιμή χ²(1)≈3,84146.</p>
+<div class="example"><strong>Published example · historical 99%</strong> 11/814 → LR<sub>UC</sub>≈0,91447, p≈0,33893. Δεν απορρίπτουμε H<sub>0</sub> στο 5%, αλλά αυτό δεν αποδεικνύει ότι το μοντέλο είναι σωστό. Χρειαζόμαστε επίσης έλεγχο clustering.</div>
+<div class="limit"><strong>Limitations</strong> Το strict &gt; ορίζει breach. Λίγα exceptions μειώνουν την ισχύ του test. Συχνότητα κοντά στη θεωρητική δεν εγγυάται ανεξάρτητες υπερβάσεις ή κατάλληλο Expected Shortfall.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>rolling_forecasts()</code>, <code>backtest()</code>, <code>_log_likelihood()</code>.</p>
+</section>
+<section id="christoffersen">
+<span class="tag">Implemented · independence &amp; conditional coverage</span>
+<h2>Christoffersen backtesting</h2>
+<p>Το Kupiec μπορεί να μη βρει πρόβλημα ακόμη και αν όλες οι υπερβάσεις συμβαίνουν σε διαδοχικές συνεδριάσεις. Το Christoffersen εξετάζει την ανεξαρτησία εξετάζοντας μεταβάσεις μεταξύ hits 0 και 1.</p>
+<div class="table-wrap"><table><thead><tr><th>Previous hit</th><th>Current = 0</th><th>Current = 1</th></tr></thead><tbody><tr><td>0</td><td>n<sub>00</sub>: no breach → no breach</td><td>n<sub>01</sub>: no breach → breach</td></tr><tr><td>1</td><td>n<sub>10</sub>: breach → no breach</td><td>n<sub>11</sub>: breach → breach</td></tr></tbody></table></div>
+<div class="formula">p<sub>01</sub> = n<sub>01</sub>/(n<sub>00</sub>+n<sub>01</sub>);&nbsp; p<sub>11</sub> = n<sub>11</sub>/(n<sub>10</sub>+n<sub>11</sub>)</div>
+<div class="formula">p* = (n<sub>01</sub>+n<sub>11</sub>)/(n<sub>00</sub>+n<sub>01</sub>+n<sub>10</sub>+n<sub>11</sub>)</div>
+<h3>Independence (IND) test</h3>
+<div class="formula">ℓ<sub>ind</sub> = (n<sub>01</sub>+n<sub>11</sub>)ln(p*) + (n<sub>00</sub>+n<sub>10</sub>)ln(1−p*)</div>
+<div class="formula">ℓ<sub>Markov</sub> = n<sub>01</sub>ln(p<sub>01</sub>) + n<sub>00</sub>ln(1−p<sub>01</sub>) + n<sub>11</sub>ln(p<sub>11</sub>) + n<sub>10</sub>ln(1−p<sub>11</sub>)</div>
+<div class="formula">LR<sub>IND</sub> = 2(ℓ<sub>Markov</sub>−ℓ<sub>ind</sub>) ≍ χ²<sub>1</sub></div>
+<p>H<sub>0</sub>: p<sub>01</sub>=p<sub>11</sub> (independence). Αν μετά από exception είναι πολύ πιθανότερο να έρθει νέο exception, πιθανό clustering.</p>
+<h3>Conditional coverage (CC) test</h3>
+<div class="formula">LR<sub>CC</sub> = LR<sub>UC</sub> + LR<sub>IND</sub> ≍ χ²<sub>2</sub></div>
+<p>Κοινός έλεγχος frequency και independence. Χρησιμοποιούμε p-value = χ² survival function με 2 βαθμούς ελευθερίας (κρίσιμη τιμή 5%≈5,99146). H<sub>0</sub>: σωστή unconditional coverage και ανεξάρτητα hits.</p>
+<div class="example"><strong>Published example · historical 99%</strong> n<sub>00</sub>=795, n<sub>01</sub>=7, n<sub>10</sub>=7, n<sub>11</sub>=4. p<sub>01</sub>=7/802≈0,87%, p<sub>11</sub>=4/11≈36,36%. LR<sub>IND</sub>≈21,77678, IND p≈0,00000306. LR<sub>CC</sub>≈22,69125, CC p≈0,00001182. Απορρίπτουμε independence και CC στο 5% παρότι η UC δεν απορρίπτεται. Ο αριθμός των exceptions δεν αρκεί.</div>
+<div class="limit"><strong>Gap-aware &amp; limitations</strong> Η υλοποίηση υπολογίζει standard tests στην ακολουθία retained returns και επιπλέον gap-aware transitions. Όταν λείπει μία row μεταβάσεων, IND είναι unavailable. Όταν παραλείπονται μεταβάσεις, δεν υπολογίζει gap-aware CC. Τα χ² p-values είναι ασυμπτωτικά, όχι αποδείξεις ορθότητας. Δεν γίνεται backtest ES στην τρέχουσα έκδοση.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>backtest()</code> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/research_report.py">research_report.py</a> for transition mask.</p>
+</section>
+<section id="stress">
+<span class="tag">Implemented · deterministic scenarios</span>
+<h2>Stress testing – υποθετικές ζημίες σε ακραία σενάρια</h2>
+<p>Ορίζουμε ένα shock s<sub>i</sub> για κάθε μετοχή και μετράμε την επίπτωση στις εκθέσεις. Δεν αποδίδουμε πιθανότητα στο σενάριο και δεν ισχυριζόμαστε ότι συνέβη ιστορικά.</p>
+<div class="formula">E<sub>i</sub> = Vw<sub>i</sub>;&nbsp; ΔV<sub>i</sub> = E<sub>i</sub>s<sub>i</sub></div>
+<div class="formula">Scenario P&amp;L = ∑<sub>i=1</sub><sup>d</sup>E<sub>i</sub>s<sub>i</sub> = Vwᵀs;&nbsp; Scenario loss = −ΔV</div>
+<div class="formula">Post-shock portfolio value = V + ΔV</div>
+<p>Εδώ w και exposure είναι σταθερά πριν το shock. Η C++ δέχεται πεπερασμένες long-only εκθέσεις και shock ≥ −100% και ελέγχει overflow. H Python κάνει ξεχωριστό υπολογισμό για parity.</p>
+<div class="example"><strong>Published hypothetical scenario · uniform −10%</strong> V=€100.000, ∑w=1, s<sub>i</sub>=−0,10 για κάθε asset. ΔV=−€10.000, loss=€10.000, post-shock value=€90.000.</div>
+<div class="table-wrap"><table><thead><tr><th>Scenario definition</th><th class="num">P&amp;L</th></tr></thead><tbody><tr><td>Uniform: όλες οι μετοχές −10%</td><td class="num">−€10.000,00</td></tr><tr><td>Bank-led: NBG −20%, όλες οι άλλες −5%</td><td class="num">−€6.666,67</td></tr><tr><td>Energy-led: PPC, Motor Oil, HELLENiQ −20%, άλλες −3%</td><td class="num">−€8.666,67</td></tr></tbody></table></div>
+<div class="limit"><strong>Limitations</strong> Static equity shocks, χωρίς feedback loops, liquidity, hedging, derivative nonlinearities ή forced selling. Τα σενάρια είναι εναλλακτικά και δεν αθροίζονται. Bank-led και energy-led είναι ονόματα συγκεκριμένων υποθετικών σεναρίων του κώδικα.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/cpp/stress.hpp">stress.hpp</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/research_report.py">research_report.py</a>.</p>
+</section>
+<section id="optimization">
+<span class="tag">Implemented · global minimum variance</span>
+<h2>Markowitz portfolio optimization</h2>
+<p>Η θεωρία Markowitz επιτρέπει να επιλέξουμε βάρη με βάση την αναμενόμενη απόδοση και τη συνδιακύμανση. Εδώ υλοποιούμε το global minimum-variance portfolio, long-only, πλήρως επενδεδυμένο· όχι πλήρες efficient frontier.</p>
+<div class="formula">min<sub>w</sub> wᵀΣw;&nbsp; subject to ∑<sub>i=1</sub><sup>d</sup>w<sub>i</sub>=1,&nbsp; 0 ≤ w<sub>i</sub> ≤ 1</div>
+<div class="formula">∇<sub>w</sub>(wᵀΣw) = 2Σw</div>
+<div class="formula">Σ<sub>scaled</sub> = Σ / max(trace(Σ), 10<sup>−15</sup>)</div>
+<p>Η trace είναι το άθροισμα των διαγώνιων variance. Η θετική κλίμακα βελτιώνει αριθμητική conditioning χωρίς αλλαγή του minimizer. Χρησιμοποιούμε SLSQP με αρχικά ίσα βάρη, constraints και αναλυτικό gradient. Το Σ υπολογίζεται στο training μόνο και τα βελτιστοποιημένα βάρη εφαρμόζονται στα holdout returns χωρίς re-fit.</p>
+<div class="example"><strong>Worked example · hypothetical</strong> Δύο ασυσχέτιστα assets με σ<sub>A</sub>=1%, σ<sub>B</sub>=2%. Θέτουμε w<sub>A</sub>=w, w<sub>B</sub>=1−w. Objective = 0,0001w²+0,0004(1−w)². Παράγωγος 0,0002w−0,0008(1−w)=0 → w=0,8. Άρα 80% στο A, 20% στο B, σ<sub>p</sub>≈0,8944%.</div>
+<div class="table-wrap"><table><thead><tr><th>Published holdout portfolio</th><th class="num">Annualized arithmetic return</th><th class="num">Annualized volatility</th></tr></thead><tbody><tr><td>Equal weight</td><td class="num">27,91%</td><td class="num">16,92%</td></tr><tr><td>Training-only minimum variance</td><td class="num">23,08%</td><td class="num">16,25%</td></tr></tbody></table></div>
+<p>Στο συγκεκριμένο holdout η βελτιστοποίηση μείωσε την ετησιοποιημένη σ κατά περίπου 0,67 ποσοστιαίες μονάδες, αλλά και την αριθμητική απόδοση. Δεν αποδεικνύει ανώτερη μελλοντική επίδοση.</p>
+<div class="limit"><strong>Limitations</strong> Αβεβαιότητα στο covariance estimate, concentration risk, σταθερά βάρη, χωρίς trading costs, constraints κλάδων, turnover ή forecast της αναμενόμενης απόδοσης. Efficient frontier και maximum Sharpe είναι επεκτάσεις.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">risk_models.py</a> · <code>min_variance_weights()</code>, <code>portfolio_stats()</code>.</p>
+</section>
+<section id="reporting">
+<span class="tag">Implemented · reporting definitions</span>
+<h2>Power BI, DAX &amp; SQL reporting mathematics</h2>
+<p>Η Python/OCaml/C++ αναλαμβάνει risk estimation. Η DAX δεν επαναϋπολογίζει τη στατιστική κατανομή, αλλά παρουσιάζει συγκεκριμένα aggregate outputs ανά run, μοντέλο και επίπεδο εμπιστοσύνης. Ο SAP HANA adapter παρέχει προαιρετικό SQL sandbox, όχι παραγωγική σύνδεση.</p>
+<div class="table-wrap"><table><thead><tr><th>DAX / SQL measure</th><th>Formula &amp; interpretation</th></tr></thead><tbody>
+<tr><td>VaR Ratio / ES Ratio</td><td>VaR<sub>EUR</sub>/V · ES<sub>EUR</sub>/V – τα risk amounts ως ποσοστό κεφαλαίου.</td></tr>
+<tr><td>ES Minus VaR EUR</td><td>ES<sub>EUR</sub> − VaR<sub>EUR</sub> – απόσταση μεταξύ tail mean και threshold.</td></tr>
+<tr><td>Exception Rate</td><td>x/n, με forecasts&gt;0.</td></tr>
+<tr><td>Expected Exceptions</td><td>n(1−c).</td></tr>
+<tr><td>CC Test Outcome</td><td>Reject αν p<sub>CC</sub>&lt;0,05. Not rejected διαφορετικά, blank αν unavailable.</td></tr>
+<tr><td>VaR Difference vs Normal</td><td>VaR<sub>model</sub> − VaR<sub>normal</sub> στο ίδιο run/confidence. Η SQL δίνει και ES difference.</td></tr>
+<tr><td>Stress Parity Difference</td><td>P&amp;L<sub>C++</sub> − P&amp;L<sub>Python</sub>, ίδιο σενάριο.</td></tr>
+<tr><td>Allocation / total weight</td><td>∑w<sub>i</sub>=1, για το ίδιο portfolio/run.</td></tr>
+<tr><td>Coverage measures</td><td>Unique asset count με τα αντίστοιχα status filters· ∑ provider rows, ∑ known-closure rows. Δεν ισοδυναμούν με eligible returns.</td></tr>
+<tr><td>HTML nominal scaling</td><td>Metric<sub>new EUR</sub> = Metric<sub>original EUR</sub> × V<sub>new</sub>/V<sub>original</sub>, χωρίς νέο fit.</td></tr>
+</tbody></table></div>
+<pre><code>VaR Ratio =
+DIVIDE([VaR EUR], SELECTEDVALUE('Run'[CapitalEUR]))
+
+Exception Rate =
+DIVIDE([Exceptions], [Forecasts])
+
+Expected Exceptions =
+IF(NOT ISBLANK([Forecasts]),
+    [Forecasts] * (1 - SELECTEDVALUE('Risk'[Confidence])))</code></pre>
+<div class="note"><strong>Non-additive measures</strong> Δεν αθροίζουμε VaR/ES διαφορετικών μοντέλων, confidence levels ή runs. Η DAX με <code>HASONEVALUE</code> και <code>SELECTEDVALUE</code> προστατεύει το context· επιστρέφει blank όταν η τιμή δεν είναι ορισμένη.</div>
+<p class="source">Code: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/powerbi/measures.dax">measures.dax</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/sap/analytics.sql">analytics.sql</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/ui/terminal.js">terminal.js</a>. Desktop PBIX validation remains pending.</p>
+</section>
+<section id="results">
+<span class="tag ref">Published aggregate research outputs</span>
+<h2>Σύνδεση των εξισώσεων με το πραγματικό report</h2>
+<p>Τα παρακάτω είναι συγκεντρωτικά αποτελέσματα του δημοσιευμένου πειράματος στις 27/12/2026, από Yahoo Finance adjusted-close snapshots, με υποθετικό nominal €100.000, 9 επιλεγμένες μετοχές και 2.711 aligned returns (05/01/2016–23/12/2026). Δεν είναι live τιμές, πραγματικές επενδύσεις ή ανεξάρτητα επιβεβαιωμένες ημερήσιες τιμές.</p>
+<div class="table-wrap"><table><thead><tr><th>Confidence</th><th>Model</th><th class="num">VaR EUR</th><th class="num">ES EUR</th><th class="num">Exceptions</th><th class="num">UC p</th><th class="num">IND p</th><th class="num">CC p</th></tr></thead><tbody>
+<tr><td>95%</td><td>Historical</td><td class="num">1.588,79</td><td class="num">2.512,71</td><td class="num">42/814</td><td class="num">0,8352</td><td class="num">0,000140</td><td class="num">0,000695</td></tr>
+<tr><td>95%</td><td>Parametric normal</td><td class="num">1.726,94</td><td class="num">2.202,79</td><td class="num">38/814</td><td class="num">0,6607</td><td class="num">0,0000230</td><td class="num">0,000116</td></tr>
+<tr><td>95%</td><td>Gaussian GARCH</td><td class="num">2.509,15</td><td class="num">3.179,50</td><td class="num">27/814</td><td class="num">0,0192</td><td class="num">0,01056</td><td class="num">0,00246</td></tr>
+<tr><td>95%</td><td>C++ Monte Carlo</td><td class="num">1.727,93</td><td class="num">2.207,69</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+<tr><td>99%</td><td>Historical</td><td class="num">3.023,34</td><td class="num">4.327,15</td><td class="num">11/814</td><td class="num">0,3389</td><td class="num">0,00000306</td><td class="num">0,0000118</td></tr>
+<tr><td>99%</td><td>Parametric normal</td><td class="num">2.503,00</td><td class="num">2.888,89</td><td class="num">14/814</td><td class="num">0,0611</td><td class="num">0,0000329</td><td class="num">0,0000312</td></tr>
+<tr><td>99%</td><td>Gaussian GARCH</td><td class="num">3.602,43</td><td class="num">4.146,05</td><td class="num">9/814</td><td class="num">0,7658</td><td class="num">0,002587</td><td class="num">0,01022</td></tr>
+<tr><td>99%</td><td>C++ Monte Carlo</td><td class="num">2.512,04</td><td class="num">2.895,86</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+</tbody></table></div>
+<p>Στο 99% το historical VaR είναι μεγαλύτερο από το parametric normal: η εμπειρική ουρά του συγκεκριμένου δείγματος παρουσιάζει μεγαλύτερη ποσοστημοριακή ζημία. Και τα τρία rolling models εμφανίζουν CC rejection στο 5% σε αυτό το report. Δεν αποκρύπτουμε τα αρνητικά αποτελέσματα. Το Monte Carlo δεν διαθέτει ξεχωριστό backtest.</p>
+<div class="note"><strong>Interview takeaway</strong> «Μετράω πρώτα το μέγεθος κινδύνου και έπειτα ελέγχω τα μοντέλα out-of-sample. Η συχνότητα breaches και η ανεξαρτησία τους είναι διαφορετικά πράγματα. Η αύξηση confidence δεν δημιουργεί εγγύηση. Τα αναφερόμενα μοντέλα παραμένουν exploratory.»</div>
+<p class="source">Published sources: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/reports/research_comparison_2026-12-27.md">Research comparison report</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/reports/research_comparison_2026-12-27.json">exact aggregate JSON</a>. Actual-data OCaml parity not executed in this report; C++ native execution recorded.</p>
+</section>
+<section id="extensions">
+<span class="tag future">Supplementary theory · NOT implemented as research metrics</span>
+<h2>Συμπληρωματικές χρηματοοικονομικές εξισώσεις</h2>
+<p>Οι παρακάτω έννοιες συμπληρώνουν τη θεωρία για συνεντεύξεις και επόμενα milestones. Δεν παρουσιάζονται ως ολοκληρωμένες λειτουργίες του τρέχοντος report.</p>
+<h3>Compounded return, NAV, CAGR &amp; drawdown</h3>
+<div class="formula">V<sub>T</sub> = V<sub>0</sub>∏<sub>t=1</sub><sup>T</sup>(1+R<sub>p,t</sub>);&nbsp; Cumulative return = V<sub>T</sub>/V<sub>0</sub>−1</div>
+<div class="formula">CAGR = (V<sub>T</sub>/V<sub>0</sub>)<sup>1/Y</sup>−1</div>
+<div class="formula">Peak<sub>t</sub> = max<sub>s≤t</sub>V<sub>s</sub>;&nbsp; DD<sub>t</sub> = V<sub>t</sub>/Peak<sub>t</sub>−1;&nbsp; MDD = −min<sub>t</sub>DD<sub>t</sub></div>
+<p>Y είναι έτη, με σαφώς ορισμένη χρονική διάρκεια. +10% και −10% οδηγούν σε συνολική απόδοση (1,1×0,9)−1=−1%, όχι 0%. Από κορυφή €110.000 σε €99.000 το drawdown είναι −10%. Το σημερινό report χρησιμοποιεί fixed nominal για risk scaling αντί NAV history.</p>
+<h3>Sharpe ratio &amp; Beta</h3>
+<div class="formula">Sharpe<sub>annual</sub> ≈ √252 · mean(R<sub>p,t</sub>−R<sub>f,t</sub>)/std(R<sub>p,t</sub>−R<sub>f,t</sub>)</div>
+<div class="formula">β<sub>p,m</sub> = Cov(R<sub>p</sub>,R<sub>m</sub>)/Var(R<sub>m</sub>)</div>
+<p>Sharpe με ημερήσια risk-free return στην ίδια συχνότητα, υπό κατάλληλες παραδοχές αναγωγής. Beta μετρά συνδιακύμανση προς τη μεταβλητότητα του benchmark (var&gt;0). Δεν έχει επαληθευτεί ημερήσιος Γενικός Δείκτης ή κατάλληλη risk-free series στο δημοσιευμένο research experiment.</p>
+<h3>Efficient frontier &amp; maximum Sharpe</h3>
+<div class="formula">min<sub>w</sub> wᵀΣw&nbsp; subject to wᵀμ = μ<sub>target</sub>,&nbsp; ∑w<sub>i</sub>=1,&nbsp; w<sub>i</sub>≥0</div>
+<div class="formula">max<sub>w</sub> (wᵀμ−r<sub>f</sub>)/√(wᵀΣw)</div>
+<p>Μετράμε trade-off return/risk και απαιτούμε κοινή περίοδο για μ, covariance και risk-free rate. Η τρέχουσα υλοποίηση περιλαμβάνει μόνο global minimum variance.</p>
+<h3>Correlated Monte Carlo – multivariate extension</h3>
+<div class="formula">Σ = CCᵀ;&nbsp; Z ∼ N(0,I);&nbsp; R = μ+CZ;&nbsp; R<sub>p</sub>=wᵀR</div>
+<p>C είναι παράγοντας του covariance matrix (π.χ. Cholesky για positive-definite Σ). Θα επέτρεπε προσομοίωση μεμονωμένων συσχετισμένων asset returns. Δεν χρησιμοποιείται ακόμη από τον C++ engine.</p>
+<h3>Credit Risk – διαφορετικό scope</h3>
+<div class="formula">Expected Loss = PD × LGD × EAD</div>
+<p>PD=probability of default, LGD=loss given default, EAD=exposure at default, στην ίδια κατάλληλη περίοδο και με συνεπείς παραδοχές. Αυτός είναι απλοποιημένος τύπος πιστωτικού κινδύνου, όχι πλήρης IFRS 9 ECL. Το ATHEX project είναι market risk και δεν εκτιμά PD/LGD/EAD ή CDS pricing.</p>
+<p class="source">Roadmap: <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/docs/ROADMAP.md">ROADMAP.md</a> · <a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/ui/methodology.html">Existing English methodology</a>.</p>
+</section>
+<section id="practice">
+<span class="tag ref">Learning lab</span>
+<h2>Ασκήσεις, interview questions &amp; references</h2>
+<p>Λύσε τις ασκήσεις πρώτα μόνος σου· οι απαντήσεις ανοίγουν με click. Όλοι οι αριθμοί σε αυτή την ενότητα είναι υποθετικοί εκτός αν αναφέρεται διαφορετικά.</p>
+<div class="check"><b>1. Returns</b> Μια μετοχή από €12 πήγε €11,40. Ποια είναι η απλή απόδοση και το υποθετικό P&amp;L για 1.000 τεμάχια;
+<details><summary>Λύση</summary> R=(11,40−12)/12=−5%. P&amp;L=1.000×(−0,60)=−€600.</details></div>
+<div class="check"><b>2. Historical ES</b> Σε n=250, c=99%, οι τρεις χειρότερες ζημίες είναι 6%, 4%, 3%. Υπολόγισε VaR και ES.
+<details><summary>Λύση</summary> Rank 248 = τρίτη χειρότερη = 3%. ES=(6+4+0,5×3)/2,5=4,6%.</details></div>
+<div class="check"><b>3. Parametric VaR</b> V=€100.000, μ=0, σ=2%, c=99%. Πόσο είναι το VaR;
+<details><summary>Λύση</summary> €100.000×0,02×2,3263479≈€4.652,70. Μπορούμε να χάσουμε περισσότερο.</details></div>
+<div class="check"><b>4. Backtesting</b> Με 200 forecasts στο 99%, πόσες υπερβάσεις αναμένονται; Αν δω 2 συνεχόμενες υπερβάσεις, τι θα εξετάσω;
+<details><summary>Λύση</summary> 200×0,01=2. Kupiec για frequency· Christoffersen IND για clustering, CC για και τα δύο. Δύο συνεχόμενα hits μόνα τους δεν αποδεικνύουν rejection.</details></div>
+<div class="check"><b>5. Stress scenario</b> V=€250.000, 40% A, 60% B, shocks −10% και −5%. Πόσο P&amp;L και loss;
+<details><summary>Λύση</summary> €250.000×[0,4×(−0,10)+0,6×(−0,05)]=−€17.500 P&amp;L, +€17.500 loss.</details></div>
+<div class="check"><b>6. Model interpretation</b> Στο δημοσιευμένο historical 99% report, το Kupiec δεν απορρίπτεται αλλά το CC απορρίπτεται. Γιατί;
+<details><summary>Λύση</summary> Η συχνότητα των υπερβάσεων είναι στατιστικά συμβατή με 1% υπό το UC, αλλά οι μεταβάσεις δείχνουν clustering και απορρίπτεται η ανεξαρτησία. Έτσι απορρίπτεται η joint conditional coverage.</details></div>
+<h3>Primary project documentation</h3>
+<ul>
+<li><a href="https://github.com/markellosgmn76/athex-risk-analytics">Repository &amp; README</a> – reproducibility, status, limitations.</li>
+<li><a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/ui/methodology.html">Methodology &amp; implementation (English)</a> – technical walkthrough.</li>
+<li><a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/src/athex_risk/risk_models.py">Risk models reference implementation</a> – exact estimators and tests.</li>
+<li><a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/reports/research_comparison_2026-12-27.json">Published aggregate report</a> – quantitative results, assumptions and status.</li>
+<li><a href="https://github.com/markellosgmn76/athex-risk-analytics/blob/main/docs/DATA_SOURCES.md">Data sources</a> – provenance and data restrictions.</li>
+</ul>
+<h3>Foundational literature · for further study</h3>
+<ul>
+<li>Markowitz, H. (1952). Portfolio Selection. <i>The Journal of Finance</i>, 7(1), 77–91.</li>
+<li>Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity. <i>Journal of Econometrics</i>, 31(3), 307–327.</li>
+<li>Kupiec, P. H. (1995). Techniques for Verifying the Accuracy of Risk Measurement Models. <i>The Journal of Derivatives</i>, 3(2), 73–84.</li>
+<li>Christoffersen, P. F. (1998). Evaluating Interval Forecasts. <i>International Economic Review</i>, 39(4), 841–862.</li>
+<li>Rockafellar, R. T. &amp; Uryasev, S. (2000). Optimization of Conditional Value-at-Risk. <i>Journal of Risk</i>, 2(3), 21–41.</li>
+</ul>
+<p class="small">Βιβλιογραφία για περαιτέρω μελέτη· οι ακριβείς επιλογές quantile, μονάδων και παραθύρων αυτού του οδηγού τεκμηριώνονται κυρίως από τον κώδικα του repository.</p>
+</section>
+</main>
+</div>
+<footer>ATHEX Risk Analytics · Educational research handbook · Maintained as part of <a href="https://github.com/markellosgmn76/athex-risk-analytics">Markellos’s portfolio project</a>.</footer>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const sections = Array.from(document.querySelectorAll("main section"));
+const links = Array.from(document.querySelectorAll("aside nav a"));
+const search = byId("search");
+function normalize(s) {
+  return s.toLocaleLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+search.addEventListener("input", () => {
+  const tokens = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+  let count=0;
+  sections.forEach(section => {
+    const matches = tokens.every(token => normalize(section.textContent).includes(token));
+    section.hidden = !matches;
+    if(matches) count++;
+    const link = links.find(a => a.hash === "#" + section.id);
+    if(link) link.hidden = !matches;
+  });
+  byId("search-status").textContent = tokens.length ? count + " / " + sections.length + " ενότητες" : "";
+});
+byId("print").addEventListener("click", () => window.print());
+const money = new Intl.NumberFormat("el-GR",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+function renderRisk(){
+  const fields = ["capital","mean","vol"].map(byId);
+  const values = fields.map(e => e.valueAsNumber);
+  const [capital,meanPercent,volPercent] = values;
+  const c = Number(byId("conf").value);
+  if (!values.every(Number.isFinite) || fields.some(e => !e.validity.valid) || capital <= 0 || volPercent < 0 || ![0.95,0.99].includes(c)) {
+    byId("calc-error").textContent="Συμπλήρωσε έγκυρες τιμές εντός των ορίων.";
+    byId("var-output").textContent="—"; byId("es-output").textContent="—"; return;
+  }
+  byId("calc-error").textContent="";
+  const z = c === 0.99 ? 2.3263478740408408 : 1.6448536269514722;
+  const phi = Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+  const mu = meanPercent/100, sigma = volPercent/100;
+  byId("var-output").textContent = money.format(capital*(-mu+sigma*z));
+  byId("es-output").textContent = money.format(capital*(-mu+sigma*phi/(1-c)));
+}
+["capital","mean","vol","conf"].forEach(id => byId(id).addEventListener("input", renderRisk));
+renderRisk();
+</script>
+</body>
+</html>
